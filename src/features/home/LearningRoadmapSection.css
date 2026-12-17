@@ -4,6 +4,10 @@
   gap: 1.25rem;
 }
 
+.tc-roadmap__grid > * {
+  min-width: 0;
+}
+
 .tc-roadmap-card {
   background-color: var(--color-bg-surface);
   backdrop-filter: blur(10px);

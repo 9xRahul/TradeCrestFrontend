@@ -4,6 +4,10 @@
   gap: 1.5rem;
 }
 
+.tc-pillars__grid > * {
+  min-width: 0;
+}
+
 .tc-pillar-card {
   background-color: var(--color-bg-surface);
   backdrop-filter: blur(10px);

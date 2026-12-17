@@ -12,6 +12,10 @@
   align-items: center;
 }
 
+.tc-hero__grid > * {
+  min-width: 0;
+}
+
 .tc-hero__badges {
   display: flex;
   flex-wrap: wrap;
@@ -277,19 +281,29 @@
 
 @media (max-width: 520px) {
   .tc-hero {
-    padding: 2.75rem 0 3rem;
+    padding: 2.25rem 0 2.5rem;
+  }
+
+  .tc-hero__subtitle {
+    margin-bottom: 1.5rem;
   }
 
   .tc-hero__actions {
     flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
   }
 
   .tc-btn {
     width: 100%;
-    padding: 0.9rem 1.2rem;
+    padding: 0.85rem 1.15rem;
+  }
+
+  .tc-hero__highlights {
+    gap: 0.65rem 1rem;
   }
 
   .tc-hero__panel {
-    padding: 1.35rem;
+    padding: 1.2rem;
   }
 }

@@ -148,13 +148,17 @@
 }
 
 @media (max-width: 860px) {
+  .tc-navbar__inner {
+    gap: 0.75rem;
+  }
+
   .tc-navbar__mark-img {
     height: 28px;
   }
 
   .tc-navbar__logo-img {
-    height: 23px;
-    max-width: 138px;
+    height: 22px;
+    max-width: 132px;
   }
 
   .tc-navbar__location-pill {

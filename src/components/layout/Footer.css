@@ -15,6 +15,10 @@
   padding-bottom: 3rem;
 }
 
+.tc-footer__grid > * {
+  min-width: 0;
+}
+
 .tc-footer__logo-wrap {
   display: inline-block;
   margin-bottom: 1rem;
@@ -91,6 +95,11 @@
   gap: 0.55rem;
 }
 
+.tc-footer__contact-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .tc-footer__contact-list svg {
   flex-shrink: 0;
   margin-top: 0.2rem;
@@ -128,7 +137,13 @@
 }
 
 @media (max-width: 600px) {
+  .tc-footer {
+    padding-top: 2.75rem;
+  }
+
   .tc-footer__grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-bottom: 2.25rem;
   }
 }

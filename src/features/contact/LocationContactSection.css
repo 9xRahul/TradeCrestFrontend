@@ -5,6 +5,10 @@
   align-items: start;
 }
 
+.tc-contact__grid > * {
+  min-width: 0;
+}
+
 .tc-contact__card {
   background-color: var(--color-bg-surface);
   backdrop-filter: blur(10px);
@@ -41,9 +45,14 @@
   margin-bottom: 0.2rem;
 }
 
+.tc-contact__item > div {
+  min-width: 0;
+}
+
 .tc-contact__item p {
   font-size: 0.92rem;
   color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .tc-contact__item small {

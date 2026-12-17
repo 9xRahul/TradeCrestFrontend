@@ -5,6 +5,10 @@
   align-items: start;
 }
 
+.tc-campus__grid > * {
+  min-width: 0;
+}
+
 .tc-campus__status-card {
   background-color: #f1f5f9;
   border: 1px solid var(--color-border);

@@ -4,6 +4,10 @@
   gap: 1.5rem;
 }
 
+.tc-catalog__grid > * {
+  min-width: 0;
+}
+
 .tc-catalog__state {
   padding: 2rem;
   text-align: center;

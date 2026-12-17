@@ -34,3 +34,13 @@
 .tc-section-header--dark .tc-section-header__subtitle {
   color: var(--color-text-inverse-muted);
 }
+
+@media (max-width: 640px) {
+  .tc-section-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .tc-section-header__subtitle {
+    font-size: 0.95rem;
+  }
+}

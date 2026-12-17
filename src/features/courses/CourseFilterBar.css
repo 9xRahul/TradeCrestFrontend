@@ -1,14 +1,18 @@
 .tc-filter-bar {
   display: flex;
   flex-direction: column;
-  gap: 1.1rem;
-  margin-bottom: 2rem;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 1.75rem;
 }
 
 .tc-filter-bar__tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
+  width: 100%;
+  max-width: 100%;
 }
 
 .tc-filter-bar__tab {
@@ -50,6 +54,7 @@
 
 .tc-filter-bar__search {
   position: relative;
+  width: 100%;
   max-width: 440px;
 }
 
@@ -90,16 +95,19 @@
 }
 
 @media (max-width: 640px) {
-  .tc-filter-bar__tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.35rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+  .tc-filter-bar {
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
   }
 
-  .tc-filter-bar__tabs::-webkit-scrollbar {
-    display: none;
+  .tc-filter-bar__tabs {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tc-filter-bar__tab {
+    padding: 0.44rem 0.82rem;
+    font-size: 0.8rem;
   }
 
   .tc-filter-bar__search {
