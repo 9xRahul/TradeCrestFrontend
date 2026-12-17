@@ -115,7 +115,7 @@ export function Footer() {
         <div className="container tc-footer__bottom-inner">
           <p className="tc-footer__disclaimer">{academyInfo.disclaimer}</p>
           <p className="tc-footer__copyright">
-            &copy; {currentYear} {academyInfo.fullName} · {academyInfo.location.shortAddress}
+            &copy; {currentYear} {academyInfo.fullName}. All rights reserved.
           </p>
         </div>
       </div>
