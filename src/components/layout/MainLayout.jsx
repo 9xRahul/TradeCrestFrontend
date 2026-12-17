@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { TradingCanvasBackground } from '../background/TradingCanvasBackground';
+import { WhatsAppWidget } from '../common/WhatsAppWidget';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 
@@ -24,6 +25,7 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <WhatsAppWidget />
     </div>
   );
 }

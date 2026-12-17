@@ -21,6 +21,9 @@ export const academyInfo = {
   contact: {
     email: 'admissions@tradecrestacademy.in',
     phone: '+91 4862 000 000',
+    whatsapp: '914862000000',
+    whatsappDefaultMessage:
+      'Hi TradeCrest Academy! I would like to know more about your trading courses and upcoming live online batches.',
     officeHours: 'Monday – Saturday, 9:30 AM – 5:30 PM IST',
     marketLabHours: 'Live Market Desk: 9:15 AM – 3:30 PM (NSE Trading Days)',
   },
