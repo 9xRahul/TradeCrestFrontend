@@ -7,6 +7,7 @@ import { FaqSection } from '../features/home/FaqSection';
 import { HeroSection } from '../features/home/HeroSection';
 import { LearningRoadmapSection } from '../features/home/LearningRoadmapSection';
 import { PillarsSection } from '../features/home/PillarsSection';
+import { ReviewsSection } from '../features/home/ReviewsSection';
 import { useCourses } from '../hooks/useCourses';
 import { academyService } from '../services/academyService';
 
@@ -34,6 +35,7 @@ export function HomePage({ initialSection = null }) {
   const pillars = academyService.getAcademyPillars();
   const roadmap = academyService.getLearningRoadmap();
   const campusHighlights = academyService.getCampusHighlights();
+  const reviews = academyService.getStudentReviews();
   const faqItems = academyService.getFaqItems();
 
   useEffect(() => {
@@ -65,6 +67,7 @@ export function HomePage({ initialSection = null }) {
       />
       <LearningRoadmapSection steps={roadmap} />
       <CampusSection highlights={campusHighlights} />
+      <ReviewsSection reviews={reviews} />
       <FaqSection items={faqItems} />
       <LocationContactSection courses={courses} />
     </>

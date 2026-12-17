@@ -1,0 +1,205 @@
+.tc-reviews-section {
+  overflow-x: clip;
+}
+
+.tc-reviews__header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.tc-reviews__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 2.5rem;
+  flex-shrink: 0;
+}
+
+.tc-reviews__nav-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-bg-surface-solid);
+  color: var(--color-navy-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-spring);
+}
+
+.tc-reviews__nav-btn:hover {
+  background-color: var(--color-emerald-600);
+  border-color: var(--color-emerald-600);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.tc-reviews__nav-btn:active {
+  transform: scale(0.94);
+}
+
+.tc-reviews__viewport {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  cursor: grab;
+  padding: 0.5rem 1.25rem 1.25rem;
+}
+
+.tc-reviews__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.tc-reviews__viewport--dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.tc-reviews__track {
+  display: flex;
+  width: max-content;
+}
+
+.tc-reviews__group {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.tc-review-card {
+  flex: 0 0 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-bg-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-spring), box-shadow var(--transition-spring),
+    border-color var(--transition-fast);
+}
+
+.tc-review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-emerald-500);
+}
+
+.tc-review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.tc-review-card__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+}
+
+.tc-star--filled {
+  color: var(--color-amber-500);
+}
+
+.tc-star--empty {
+  color: var(--color-border-strong);
+}
+
+.tc-review-card__quote-icon {
+  color: var(--color-emerald-500);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+.tc-review-card__comment {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.tc-review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.tc-review-card__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-navy-900), var(--color-emerald-600));
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tc-review-card__author > div {
+  min-width: 0;
+}
+
+.tc-review-card__name {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-navy-900);
+}
+
+.tc-review-card__course {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-emerald-600);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .tc-reviews__header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .tc-reviews__controls {
+    margin-bottom: 1.25rem;
+  }
+
+  .tc-reviews__viewport {
+    padding: 0.25rem 1rem 1rem;
+  }
+
+  .tc-reviews__group {
+    gap: 0.95rem;
+    padding-right: 0.95rem;
+  }
+
+  .tc-review-card {
+    flex: 0 0 min(290px, 78vw);
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-reviews__group[aria-hidden='true'] {
+    display: none;
+  }
+}

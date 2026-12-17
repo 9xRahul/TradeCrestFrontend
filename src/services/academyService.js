@@ -5,6 +5,7 @@ import {
   campusHighlights,
   faqItems,
   learningRoadmap,
+  studentReviews,
 } from '../data/academyData';
 import { apiRequest } from './apiClient';
 
@@ -33,6 +34,10 @@ export const academyService = {
 
   getFaqItems() {
     return faqItems;
+  },
+
+  getStudentReviews() {
+    return studentReviews;
   },
 
   async submitInquiry(payload) {

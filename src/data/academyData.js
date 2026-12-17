@@ -112,3 +112,38 @@ export const faqItems = [
       'Students follow four clear stages: Beginner Foundations (TC-101 & TC-102), Intermediate Price Action (TC-103), Risk & Execution Systems (TC-104 & TC-105), and Advanced/Professional Strategies including Intraday, Swing, F&O Spreads, and Global Markets (TC-106 to TC-108).',
   },
 ];
+
+export const studentReviews = [
+  {
+    id: 'review-1',
+    name: 'Arjun Nair',
+    course: 'Stock Market Foundations & Price Action',
+    rating: 5,
+    comment:
+      'I started with zero knowledge of charts or order types. The live chart walkthroughs made support, resistance, and market structure completely logical without confusing jargon.',
+  },
+  {
+    id: 'review-2',
+    name: 'Meera Krishnan',
+    course: 'Quantitative Risk & Trading Psychology',
+    rating: 5,
+    comment:
+      'Before TradeCrest, I used to exit winning trades early and hold losses too long. Learning fixed 1% position sizing and R-multiple journaling transformed my discipline.',
+  },
+  {
+    id: 'review-3',
+    name: 'Fasil Rahman',
+    course: 'Intraday & Swing Trading Strategies',
+    rating: 4,
+    comment:
+      'Weekend live online sessions fit easily around my work schedule. Having direct feedback on my chart markups helped me build a consistent swing trading checklist.',
+  },
+  {
+    id: 'review-4',
+    name: 'Sneha Thomas',
+    course: 'Futures & Options Pro Strategies',
+    rating: 5,
+    comment:
+      'Option Greeks and volatility always felt intimidating until this course. The defined-risk spreads and adjustment sessions gave me real clarity on hedging.',
+  },
+];
