@@ -8,11 +8,11 @@
   border-top: 1px solid var(--color-border);
 }
 
-.tc-footer__grid {
+.container.tc-footer__grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1.1fr 1.3fr;
   gap: 2.5rem;
-  padding-bottom: 3rem;
+  padding-bottom: 3.5rem;
 }
 
 .tc-footer__grid > * {
@@ -51,7 +51,8 @@
   color: var(--color-emerald-600);
   background-color: var(--color-emerald-50);
   border: 1px solid var(--color-emerald-100);
-  padding: 0.35rem 0.7rem;
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 0.5rem;
   border-radius: var(--radius-sm);
 }
 
@@ -131,7 +132,7 @@
 }
 
 @media (max-width: 960px) {
-  .tc-footer__grid {
+  .container.tc-footer__grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -141,9 +142,9 @@
     padding-top: 2.75rem;
   }
 
-  .tc-footer__grid {
+  .container.tc-footer__grid {
     grid-template-columns: 1fr;
     gap: 1.75rem;
-    padding-bottom: 2.25rem;
+    padding-bottom: 2.75rem;
   }
 }
