@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Send, X } from 'lucide-react';
 import { academyInfo } from '../../config/academyInfo';
 import './WhatsAppWidget.css';
@@ -62,7 +63,7 @@ export function WhatsAppWidget() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  return (
+  const widgetMarkup = (
     <div className="tc-wa-widget" aria-live="polite">
       {isOpen && (
         <section
@@ -149,4 +150,6 @@ export function WhatsAppWidget() {
       </button>
     </div>
   );
+
+  return createPortal(widgetMarkup, document.body);
 }
