@@ -1,0 +1,110 @@
+.tc-campus__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.tc-campus__status-card {
+  background-color: #f1f5f9;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.tc-campus__status-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: var(--color-bg-surface-solid);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  transition: transform var(--transition-spring), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.tc-campus__status-row:hover {
+  transform: translateX(4px);
+  border-color: var(--color-emerald-500);
+  box-shadow: var(--shadow-sm);
+}
+
+.tc-campus__status-row svg {
+  color: var(--color-emerald-600);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.tc-campus__status-row > div {
+  flex: 1;
+}
+
+.tc-campus__status-row strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-navy-900);
+}
+
+.tc-campus__status-row p {
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+
+.tc-campus__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.tc-campus-card {
+  background-color: var(--color-bg-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-spring), box-shadow var(--transition-spring),
+    border-color var(--transition-fast);
+}
+
+.tc-campus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-emerald-500);
+}
+
+.tc-campus-card h3 {
+  font-size: 1.02rem;
+  color: var(--color-navy-900);
+  margin-bottom: 0.5rem;
+}
+
+.tc-campus-card p {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 920px) {
+  .tc-campus__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .tc-campus__status-row {
+    flex-wrap: wrap;
+  }
+
+  .tc-campus__cards {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .tc-campus-card {
+    padding: 1.25rem;
+  }
+}

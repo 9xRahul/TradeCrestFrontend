@@ -1,0 +1,27 @@
+.tc-page-banner {
+  background: linear-gradient(155deg, var(--color-navy-950) 0%, var(--color-navy-900) 100%);
+  color: var(--color-text-inverse);
+  padding: 3.25rem 0;
+}
+
+.tc-page-banner__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-emerald-400);
+  margin-bottom: 0.55rem;
+}
+
+.tc-page-banner__title {
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  margin-bottom: 0.7rem;
+}
+
+.tc-page-banner__subtitle {
+  max-width: 680px;
+  color: var(--color-text-inverse-muted);
+  font-size: 1.02rem;
+}

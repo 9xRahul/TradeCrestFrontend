@@ -1,0 +1,161 @@
+.tc-course-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform var(--transition-spring), box-shadow var(--transition-spring),
+    border-color var(--transition-fast);
+}
+
+.tc-course-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-emerald-500), var(--color-navy-700));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-spring);
+}
+
+.tc-course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-emerald-500);
+}
+
+.tc-course-card:hover::before,
+.tc-course-card:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.tc-course-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+.tc-course-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.95rem;
+  flex-wrap: wrap;
+}
+
+.tc-course-card__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.tc-course-card__level {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.tc-course-card__title {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-bottom: 0.6rem;
+  transition: color var(--transition-fast);
+}
+
+.tc-course-card:hover .tc-course-card__title {
+  color: var(--color-emerald-600);
+}
+
+.tc-course-card__summary {
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.tc-course-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.83rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+.tc-course-card__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tc-course-card__meta svg {
+  color: var(--color-emerald-600);
+}
+
+.tc-course-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tc-course-card__status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.tc-course-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: var(--color-navy-900);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-md);
+  padding: 0.58rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), transform var(--transition-spring);
+}
+
+.tc-course-card__btn-arrow {
+  transition: transform var(--transition-spring);
+}
+
+.tc-course-card:hover .tc-course-card__btn {
+  background-color: var(--color-emerald-600);
+}
+
+.tc-course-card:hover .tc-course-card__btn-arrow {
+  transform: translateX(4px);
+}
+
+@media (max-width: 480px) {
+  .tc-course-card {
+    padding: 1.25rem;
+  }
+
+  .tc-course-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tc-course-card__btn {
+    width: 100%;
+    padding: 0.72rem 1rem;
+  }
+}

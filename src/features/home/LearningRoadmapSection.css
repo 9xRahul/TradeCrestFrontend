@@ -1,0 +1,60 @@
+.tc-roadmap__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.tc-roadmap-card {
+  background-color: var(--color-bg-surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-spring), border-color var(--transition-fast),
+    box-shadow var(--transition-spring);
+}
+
+.tc-roadmap-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-emerald-500);
+  box-shadow: var(--shadow-md);
+}
+
+.tc-roadmap-card__step {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-emerald-600);
+  margin-bottom: 0.6rem;
+}
+
+.tc-roadmap-card__title {
+  font-size: 1.1rem;
+  color: var(--color-navy-900);
+  margin-bottom: 0.55rem;
+}
+
+.tc-roadmap-card__detail {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .tc-roadmap__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .tc-roadmap__grid {
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+
+  .tc-roadmap-card {
+    padding: 1.3rem;
+  }
+}

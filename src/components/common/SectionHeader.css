@@ -1,0 +1,36 @@
+.tc-section-header {
+  max-width: 680px;
+  margin-bottom: 2.5rem;
+}
+
+.tc-section-header--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.tc-section-header__eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-emerald-600);
+  margin-bottom: 0.6rem;
+}
+
+.tc-section-header__title {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+  color: var(--color-navy-900);
+  margin-bottom: 0.75rem;
+}
+
+.tc-section-header__subtitle {
+  font-size: 1.02rem;
+  color: var(--color-text-secondary);
+}
+
+.tc-section-header--dark .tc-section-header__subtitle {
+  color: var(--color-text-inverse-muted);
+}

@@ -1,0 +1,30 @@
+.tc-catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.tc-catalog__state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.tc-catalog__state--error {
+  color: #b91c1c;
+}
+
+.tc-catalog__empty {
+  background-color: var(--color-bg-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 860px) {
+  .tc-catalog__grid {
+    grid-template-columns: 1fr;
+  }
+}
