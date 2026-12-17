@@ -23,21 +23,28 @@
 .tc-modal {
   width: 100%;
   max-width: 760px;
-  max-height: 90vh;
+  max-height: 88vh;
+  max-height: calc(100dvh - 2.5rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background-color: var(--color-bg-surface-solid);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
-  padding: 1.75rem;
+  padding: 0 1.75rem 1.75rem;
   animation: tcModalPop 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .tc-modal__header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background-color: var(--color-bg-surface-solid);
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 1.15rem;
+  padding: 1.5rem 0 1.15rem;
   border-bottom: 1px solid var(--color-border);
   margin-bottom: 1.25rem;
 }
@@ -50,7 +57,7 @@
 }
 
 .tc-modal__title {
-  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
   color: var(--color-navy-900);
 }
 
@@ -221,17 +228,26 @@
 
 @media (max-width: 640px) {
   .tc-modal-backdrop {
-    padding: 0;
-    align-items: flex-end;
+    padding: 0.75rem;
+    align-items: center;
   }
 
   .tc-modal {
-    max-height: 92vh;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    padding: 1.25rem 1.1rem 1.75rem;
+    max-height: 84vh;
+    max-height: calc(100dvh - 1.5rem);
+    border-radius: var(--radius-lg);
+    padding: 0 1.1rem 1.25rem;
+  }
+
+  .tc-modal__header {
+    padding: 1.15rem 0 0.9rem;
   }
 
   .tc-modal__meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tc-modal__modules {
     grid-template-columns: 1fr;
   }
 }

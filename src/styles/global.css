@@ -10,6 +10,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   color-scheme: light;
+  width: 100%;
   max-width: 100%;
   overflow-x: clip;
 }
@@ -20,6 +21,7 @@ body {
   color: var(--color-text-primary);
   background-color: var(--color-bg-page);
   line-height: 1.6;
+  width: 100%;
   max-width: 100%;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -63,6 +65,12 @@ button {
 :focus-visible {
   outline: 2px solid var(--color-emerald-400);
   outline-offset: 2px;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .tc-app-shell {
