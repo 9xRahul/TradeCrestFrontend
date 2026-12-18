@@ -4,15 +4,15 @@ import { Badge } from '../../components/common/Badge';
 import './HeroSection.css';
 
 const MINI_CANDLES = [
-  { id: 1, height: 22, wick: 34, offset: 8, bull: true, delay: '0s' },
-  { id: 2, height: 14, wick: 26, offset: 14, bull: false, delay: '0.25s' },
-  { id: 3, height: 26, wick: 38, offset: 16, bull: true, delay: '0.5s' },
-  { id: 4, height: 18, wick: 30, offset: 24, bull: true, delay: '0.75s' },
-  { id: 5, height: 15, wick: 28, offset: 21, bull: false, delay: '1s' },
-  { id: 6, height: 28, wick: 42, offset: 28, bull: true, delay: '1.25s' },
-  { id: 7, height: 32, wick: 44, offset: 34, bull: true, delay: '1.5s' },
-  { id: 8, height: 18, wick: 28, offset: 38, bull: false, delay: '1.75s' },
-  { id: 9, height: 36, wick: 48, offset: 42, bull: true, delay: '2s' },
+  { id: 1, height: 15, wick: 22, offset: 2, bull: true, delay: '0s' },
+  { id: 2, height: 18, wick: 25, offset: 12, bull: true, delay: '0.2s' },
+  { id: 3, height: 11, wick: 19, offset: 9, bull: false, delay: '0.4s' },
+  { id: 4, height: 20, wick: 28, offset: 18, bull: true, delay: '0.6s' },
+  { id: 5, height: 22, wick: 30, offset: 28, bull: true, delay: '0.8s' },
+  { id: 6, height: 12, wick: 20, offset: 24, bull: false, delay: '1s' },
+  { id: 7, height: 22, wick: 30, offset: 34, bull: true, delay: '1.2s' },
+  { id: 8, height: 24, wick: 32, offset: 44, bull: true, delay: '1.4s' },
+  { id: 9, height: 26, wick: 34, offset: 52, bull: true, delay: '1.6s' },
 ];
 
 /**
@@ -108,7 +108,7 @@ export function HeroSection() {
               preserveAspectRatio="none"
             >
               <path
-                d="M4 54 C 34 44, 52 48, 78 36 C 105 24, 125 32, 154 20 C 185 8, 212 18, 256 6"
+                d="M4 60 C 44 50, 74 52, 108 42 C 146 32, 174 34, 212 20 C 232 13, 244 9, 256 5"
                 className="tc-hero__trend-path"
               />
             </svg>
