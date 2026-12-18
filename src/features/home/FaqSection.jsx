@@ -19,7 +19,7 @@ export function FaqSection({ items }) {
         <SectionHeader
           eyebrow="Common Questions"
           title="Frequently Asked Questions"
-          subtitle="Clear answers about our live online classes, beginner-to-professional curriculum, and prerequisites."
+          subtitle="Clear answers about our Online & Offline batch timings, ₹5,000 Inaugural Offer, and 5 years mentor support."
           align="center"
         />
 

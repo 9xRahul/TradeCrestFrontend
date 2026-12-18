@@ -42,7 +42,10 @@ export const courseService = {
         course.code,
         course.category,
         course.level,
+        course.deliveryMode,
         course.summary,
+        course.fee,
+        ...(course.batches || []).map((b) => `${b.name} ${b.days} ${b.timing}`),
       ]
         .join(' ')
         .toLowerCase();

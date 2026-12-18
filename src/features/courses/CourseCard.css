@@ -27,10 +27,46 @@
   transition: transform var(--transition-spring);
 }
 
+.tc-course-card--coming-soon {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.tc-course-card--coming-soon::before {
+  background: linear-gradient(90deg, var(--color-amber-500), var(--color-emerald-500));
+}
+
+.tc-course-card__shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(245, 158, 11, 0.08) 50%,
+    transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: tcCardShimmer 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tcCardShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
 .tc-course-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lg);
   border-color: var(--color-emerald-500);
+}
+
+.tc-course-card--coming-soon:hover {
+  border-color: var(--color-amber-500);
 }
 
 .tc-course-card:hover::before,
@@ -43,6 +79,8 @@
 }
 
 .tc-course-card__top {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -58,18 +96,80 @@
   flex-wrap: wrap;
 }
 
-.tc-course-card__level {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--color-text-muted);
+/* Animated Coming Soon Pill */
+.tc-coming-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-amber-50);
+  color: var(--color-amber-600);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  animation: tcComingSoonGlow 2.4s ease-in-out infinite;
+}
+
+.tc-coming-soon-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-amber-500);
+  box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6);
+  animation: tcComingSoonDot 1.8s ease-out infinite;
+}
+
+@keyframes tcComingSoonDot {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+@keyframes tcComingSoonGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+  }
+  50% {
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+  }
 }
 
 .tc-course-card__title {
-  font-size: 1.18rem;
+  position: relative;
+  z-index: 1;
+  font-size: 1.24rem;
   font-weight: 700;
   color: var(--color-navy-900);
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.35rem;
   transition: color var(--transition-fast);
+}
+
+.tc-course-card__instructor {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-emerald-600);
+  margin-bottom: 0.6rem;
+}
+
+.tc-course-card__instructor svg {
+  flex-shrink: 0;
 }
 
 .tc-course-card:hover .tc-course-card__title {
@@ -77,42 +177,146 @@
 }
 
 .tc-course-card__summary {
-  font-size: 0.92rem;
+  position: relative;
+  z-index: 1;
+  font-size: 0.91rem;
   color: var(--color-text-secondary);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Batch Schedule List */
+.tc-course-card__batches {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.15rem;
   flex-grow: 1;
 }
 
-.tc-course-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.2rem;
-  padding: 0.85rem 0;
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  font-size: 0.83rem;
-  color: var(--color-text-secondary);
-  margin-bottom: 1rem;
+.tc-batch-row {
+  background-color: #f8fafc;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.72rem 0.85rem;
 }
 
-.tc-course-card__meta span {
+.tc-batch-row__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.28rem;
+  flex-wrap: wrap;
+}
+
+.tc-batch-row__head strong {
+  font-size: 0.85rem;
+  color: var(--color-navy-900);
+}
+
+.tc-batch-row__head span {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-}
-
-.tc-course-card__meta svg {
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--color-emerald-600);
 }
 
+.tc-batch-row__schedule {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.tc-batch-row__schedule svg {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+/* Pricing & 5 Years Mentor Support */
+.tc-course-card__pricing {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1rem;
+}
+
+.tc-course-card__fee-label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.tc-course-card__fee-offer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tc-course-card__fee-old {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.tc-course-card__fee-new {
+  font-family: var(--font-heading);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--color-navy-900);
+}
+
+.tc-offer-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-600);
+  border: 1px solid var(--color-emerald-100);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.tc-mentor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-emerald-50);
+  border: 1px solid var(--color-emerald-100);
+  color: var(--color-emerald-600);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
 .tc-course-card__footer {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
-.tc-course-card__status {
+.tc-course-card__level {
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--color-text-muted);
@@ -146,7 +350,7 @@
 
 @media (max-width: 480px) {
   .tc-course-card {
-    padding: 1.25rem;
+    padding: 1.2rem;
   }
 
   .tc-course-card__footer {

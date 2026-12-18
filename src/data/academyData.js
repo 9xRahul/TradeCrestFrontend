@@ -1,35 +1,35 @@
 /**
  * Content for TradeCrest Trading Academy: educational pillars, learning roadmap,
- * online class format highlights, and FAQs.
+ * batch highlights, student reviews, and FAQs.
  */
 
 export const academyPillars = [
   {
     id: 'pillar-1',
-    title: 'Live Interactive Classes',
+    title: 'NISM Certified Mentor',
     description:
-      'Every course from beginner to professional is taught in live online sessions with real-time chart explanations and interactive Q&A.',
+      'Learn directly from a NISM Equity Derivatives Series VIII certified mentor (Reg. No: NISM-202500202644) with 5 years of ongoing mentor support.',
     icon: 'Users',
   },
   {
     id: 'pillar-2',
     title: 'Risk Before Reward',
     description:
-      'We teach quantitative position sizing, stop-loss discipline, and drawdown protection from day one so traders build institutional habits.',
+      'We teach quantitative position sizing, stop-loss discipline, and drawdown protection from day one so traders build lasting habits.',
     icon: 'ShieldCheck',
   },
   {
     id: 'pillar-3',
-    title: 'Complete Skill Progression',
+    title: 'Online & Offline Flexibility',
     description:
-      'Start from zero market knowledge and advance step by step into price action, momentum systems, and multi-leg F&O strategies.',
+      'Join live online Mon/Wed/Fri evening batches right now, or reserve early for upcoming Weekday and Weekend offline classroom batches.',
     icon: 'BookOpen',
   },
   {
     id: 'pillar-4',
     title: 'No Unverified Shortcuts',
     description:
-      'Zero "get-rich-quick" promises or tip-selling. Our focus is independent analytical skill, backtested plans, and disciplined execution.',
+      'Zero "get-rich-quick" promises or tip-selling. Our focus is independent chart reading, structured risk rules, and disciplined execution.',
     icon: 'Compass',
   },
 ];
@@ -37,79 +37,46 @@ export const academyPillars = [
 export const learningRoadmap = [
   {
     step: '01',
-    title: 'Beginner Foundations',
-    detail: 'Master market mechanics, order execution, and candlestick chart reading from scratch (TC-101, TC-102).',
+    title: 'Market & Equity Basics',
+    detail: 'Master NSE/BSE architecture, order types, candlesticks, and price structure from scratch.',
   },
   {
     step: '02',
-    title: 'Intermediate Price Action',
-    detail: 'Decode multi-timeframe market structure, liquidity sweeps, and volume confirmation (TC-103).',
+    title: 'Price Action & Strategies',
+    detail: 'Build rule-based equity intraday and swing workflows backed by volume and momentum.',
   },
   {
     step: '03',
-    title: 'Quantitative Risk & Mindset',
-    detail: 'Lock in mathematical position sizing, R-multiple journaling, and systematic discipline (TC-104, TC-105).',
+    title: 'Derivatives & Hedging',
+    detail: 'Advance into Futures, Option Chains, Greeks, Implied Volatility, and defined-risk spreads.',
   },
   {
     step: '04',
-    title: 'Advanced & Pro Tracks',
-    detail: 'Execute intraday/swing playbooks, F&O Greeks & hedging, and global multi-asset strategies (TC-106 to TC-108).',
+    title: '5-Year Mentor Support',
+    detail: 'Continue refining your journal, trade reviews, and execution discipline with 5 years of mentor support.',
   },
 ];
 
 export const campusHighlights = [
   {
-    title: 'Live Chart Walkthroughs',
+    title: 'Online Mon / Wed / Fri Batches',
     description:
-      'Interactive screen-shared sessions analyzing real market structure, option chains, and price behavior step by step.',
+      'Live online sessions from 9:30 PM to 10:30 PM — designed cleanly for college students and working professionals.',
   },
   {
-    title: 'Small Focused Batches',
+    title: 'Offline Weekday & Weekend Batches',
     description:
-      'Limited seat counts per online batch so every learner receives direct feedback on chart markups and trade logs.',
+      'Coming soon: Weekday (Mon–Fri, 11:00 AM–1:00 PM) and Weekend (Sat & Sun, 10:00 AM–1:30 PM) classroom cohorts.',
   },
   {
-    title: 'Structured Study Notes',
+    title: 'Inaugural Offer: ₹5,000 Off',
     description:
-      'Clear module summaries, risk-calculation templates, and strategy checklists shared with every batch.',
+      'Flat ₹5,000 inaugural discount on all offline courses — Basics & Equity (₹20,000 → ₹15,000) and Equity & Derivatives (₹25,000 → ₹20,000).',
   },
   {
-    title: 'Flexible Batch Schedules',
+    title: '5 Years Mentor Support',
     description:
-      'Convenient weekday and weekend online timings tailored for students, full-time traders, and working professionals.',
-  },
-];
-
-export const faqItems = [
-  {
-    id: 'faq-1',
-    question: 'How are classes conducted at TradeCrest Academy?',
-    answer:
-      'All courses from beginner to professional level are conducted as live, interactive online classes with guided chart walkthroughs, structured study notes, and direct mentor Q&A.',
-  },
-  {
-    id: 'faq-2',
-    question: 'Where is TradeCrest Academy based?',
-    answer:
-      'TradeCrest Academy is based in Thodupuzha, Kerala (685608), and delivers live online classes for learners across Kerala and beyond.',
-  },
-  {
-    id: 'faq-3',
-    question: 'Do I need prior trading experience to join?',
-    answer:
-      'No prior experience is required for our beginner tracks (TC-101 & TC-102). Experienced traders can also join intermediate and professional modules covering advanced price action, intraday/swing playbooks, and F&O hedging (TC-103 to TC-108).',
-  },
-  {
-    id: 'faq-4',
-    question: 'Do you provide stock tips, signals, or account management?',
-    answer:
-      'No. TradeCrest is strictly an educational academy. We train students to analyze markets independently and manage their own risk; we never offer guaranteed returns, tips, or portfolio management.',
-  },
-  {
-    id: 'faq-5',
-    question: 'How is the progression from beginner to professional structured?',
-    answer:
-      'Students follow four clear stages: Beginner Foundations (TC-101 & TC-102), Intermediate Price Action (TC-103), Risk & Execution Systems (TC-104 & TC-105), and Advanced/Professional Strategies including Intraday, Swing, F&O Spreads, and Global Markets (TC-106 to TC-108).',
+      'Long-term post-course mentorship across all online and offline programs so you never trade alone.',
   },
 ];
 
@@ -117,33 +84,66 @@ export const studentReviews = [
   {
     id: 'review-1',
     name: 'Arjun Nair',
-    course: 'Stock Market Foundations & Price Action',
+    course: 'Basics & Equity (BEQ) · Online Batch',
     rating: 5,
     comment:
-      'I started with zero knowledge of charts or order types. The live chart walkthroughs made support, resistance, and market structure completely logical without confusing jargon.',
+      'The 9:30 PM Mon–Wed–Fri online batch fit effortlessly after my office hours. Starting from order types and moving into clean price action gave me total clarity.',
   },
   {
     id: 'review-2',
     name: 'Meera Krishnan',
-    course: 'Quantitative Risk & Trading Psychology',
+    course: 'Basics, Equity & Derivatives · Online Batch',
     rating: 5,
     comment:
-      'Before TradeCrest, I used to exit winning trades early and hold losses too long. Learning fixed 1% position sizing and R-multiple journaling transformed my discipline.',
+      'Option Greeks and Open Interest always felt confusing until this 2.5-month course. Having 5 years of mentor support gives me confidence even after classes end.',
   },
   {
     id: 'review-3',
     name: 'Fasil Rahman',
-    course: 'Intraday & Swing Trading Strategies',
-    rating: 4,
+    course: 'Basics & Equity (BEQ) · Online Batch',
+    rating: 5,
     comment:
-      'Weekend live online sessions fit easily around my work schedule. Having direct feedback on my chart markups helped me build a consistent swing trading checklist.',
+      'No false hype or tip selling—just structured chart reading, risk-to-reward math, and real feedback on my trade logs during live sessions.',
   },
   {
     id: 'review-4',
     name: 'Sneha Thomas',
-    course: 'Futures & Options Pro Strategies',
-    rating: 5,
+    course: 'Basics, Equity & Derivatives · Online Batch',
+    rating: 4,
     comment:
-      'Option Greeks and volatility always felt intimidating until this course. The defined-risk spreads and adjustment sessions gave me real clarity on hedging.',
+      'Great progression from beginner basics to equity swing setups and F&O hedging. The mentor Q&A and evening schedule made learning consistent and practical.',
+  },
+];
+
+export const faqItems = [
+  {
+    id: 'faq-1',
+    question: 'What are the schedules for Online Courses?',
+    answer:
+      'Both Online courses run on Monday, Wednesday, and Friday from 9:30 PM to 10:30 PM. Basics & Equity (BEQ) is 2 months (₹15,000), and Basics, Equity & Derivatives is 2.5 months (₹20,000).',
+  },
+  {
+    id: 'faq-2',
+    question: 'When do Offline Courses start and what is the Inaugural Offer?',
+    answer:
+      'Our Offline Courses are launching soon with a ₹5,000 Inaugural Offer off all offline programs. Weekday batches run Mon–Fri (11:00 AM–1:00 PM) and Weekend batches run Sat & Sun (10:00 AM–1:30 PM). BEQ is 1 month (₹20,000, ₹15,000 with offer) and Basics, Equity & Derivatives is 1.5 months (₹25,000, ₹20,000 with offer).',
+  },
+  {
+    id: 'faq-3',
+    question: 'Who mentors the courses and what support is included?',
+    answer:
+      'Classes are led by a NISM Certified Mentor (NISM Equity Derivatives Series VIII · Registration No: NISM-202500202644). Every online and offline course also includes 5 years of mentor support for ongoing guidance, chart doubts, and trade review.',
+  },
+  {
+    id: 'faq-4',
+    question: 'Do I need prior trading experience to join?',
+    answer:
+      'No prior experience is required. Both Basics & Equity (BEQ) and Basics, Equity & Derivatives start from complete fundamentals before progressing into intermediate and professional setups.',
+  },
+  {
+    id: 'faq-5',
+    question: 'Do you provide stock tips, signals, or account management?',
+    answer:
+      'No. TradeCrest is strictly an educational academy. We train students to analyze markets independently and manage their own risk; we never offer guaranteed returns, tips, or portfolio management.',
   },
 ];

@@ -1,10 +1,11 @@
-import { CalendarDays, Laptop, Users } from 'lucide-react';
+import { Award, Building2, Laptop, ShieldCheck } from 'lucide-react';
 import { Badge } from '../../components/common/Badge';
 import { SectionHeader } from '../../components/common/SectionHeader';
+import { academyInfo } from '../../config/academyInfo';
 import './CampusSection.css';
 
 /**
- * Highlights TradeCrest's live online class format and structured mentorship approach.
+ * Highlights TradeCrest's Online & Offline batch formats and 5-Year Mentor Support.
  */
 export function CampusSection({ highlights }) {
   return (
@@ -13,34 +14,46 @@ export function CampusSection({ highlights }) {
         <div className="tc-campus__intro">
           <SectionHeader
             eyebrow="How We Teach"
-            title="Live Online Classes Built Around Real Chart Practice"
-            subtitle="Every course is delivered through live online sessions so learners get structured explanations, real-time chart walkthroughs, and direct mentor Q&A."
+            title="Live Online Classes Today, Offline Batches Coming Soon"
+            subtitle="Choose convenient evening online classes or pre-register for upcoming weekday and weekend offline batches — every course comes with 5 years mentor support."
           />
 
           <div className="tc-campus__status-card">
             <div className="tc-campus__status-row">
               <Laptop size={18} aria-hidden="true" />
               <div>
-                <strong>Live Online Delivery</strong>
-                <p>Interactive online classes conducted in structured small cohorts.</p>
+                <strong>Online Courses (Mon, Wed, Fri)</strong>
+                <p>9:30 PM to 10:30 PM · BEQ (2 Months) &amp; Equity + Derivatives (2.5 Months).</p>
               </div>
-              <Badge variant="emerald">Live Classes</Badge>
+              <Badge variant="emerald">Active</Badge>
             </div>
 
             <div className="tc-campus__status-row">
-              <CalendarDays size={18} aria-hidden="true" />
+              <Building2 size={18} aria-hidden="true" />
               <div>
-                <strong>Flexible Batch Timings</strong>
-                <p>Weekday and weekend online batches for students and working professionals.</p>
+                <strong>Offline Batches (Weekday &amp; Weekend)</strong>
+                <p>Inaugural Offer: ₹5,000 off across all offline courses.</p>
               </div>
-              <Badge variant="default">Flexible</Badge>
+              <Badge variant="amber">Coming Soon</Badge>
             </div>
 
             <div className="tc-campus__status-row">
-              <Users size={18} aria-hidden="true" />
+              <ShieldCheck size={18} aria-hidden="true" />
               <div>
-                <strong>Direct Mentor Feedback</strong>
-                <p>Ask questions live, review chart markups, and refine your trade journal.</p>
+                <strong>{academyInfo.mentorCredential.title}</strong>
+                <p>
+                  {academyInfo.mentorCredential.certification} · Reg. No:{' '}
+                  {academyInfo.mentorCredential.registrationNumber}
+                </p>
+              </div>
+              <Badge variant="navy">Verified</Badge>
+            </div>
+
+            <div className="tc-campus__status-row">
+              <Award size={18} aria-hidden="true" />
+              <div>
+                <strong>5 Years Mentor Support</strong>
+                <p>Ongoing doubt clearing, chart markups, and strategy guidance for all students.</p>
               </div>
             </div>
           </div>

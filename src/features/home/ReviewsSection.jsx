@@ -193,7 +193,7 @@ export function ReviewsSection({ reviews = [] }) {
         <SectionHeader
           eyebrow="Student Reviews"
           title="Trusted by Aspiring & Active Traders"
-          subtitle="Hear from learners who progressed through our live online courses from fundamentals to systematic execution."
+          subtitle="Feedback from students in our Basics & Equity (BEQ) and Equity & Derivatives programs backed by 5 years mentor support."
         />
 
         <div className="tc-reviews__controls" aria-label="Scroll student reviews">

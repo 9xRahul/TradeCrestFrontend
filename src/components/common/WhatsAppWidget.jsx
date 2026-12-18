@@ -6,19 +6,19 @@ import './WhatsAppWidget.css';
 
 const QUICK_TOPICS = [
   {
-    label: 'Course Details',
+    label: 'Online Courses (₹15k / ₹20k)',
     message:
-      'Hi TradeCrest Academy! Please share details about your Beginner-to-Professional trading courses.',
+      'Hi TradeCrest Academy! Please share details for the Mon/Wed/Fri 9:30 PM Online Courses (Basics & Equity or Equity & Derivatives).',
   },
   {
-    label: 'Batch Timings',
+    label: 'Offline ₹5,000 Offer',
     message:
-      'Hi TradeCrest Academy! What are the upcoming weekday and weekend live online batch timings?',
+      'Hi TradeCrest Academy! I would like to reserve/know more about the upcoming Offline batches with the ₹5,000 Inaugural Offer.',
   },
   {
-    label: 'Beginner Guidance',
+    label: '5-Yr Mentor Support',
     message:
-      'Hi TradeCrest Academy! I am a complete beginner and need guidance on which course to start with.',
+      'Hi TradeCrest Academy! I want to know more about the 5 years mentor support and which batch fits me best.',
   },
 ];
 

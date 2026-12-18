@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CalendarDays, CheckCircle2, Video } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, Sparkles, Video } from 'lucide-react';
 import { academyInfo } from '../../config/academyInfo';
 import { Badge } from '../../components/common/Badge';
 import './HeroSection.css';
@@ -16,9 +16,9 @@ const MINI_CANDLES = [
 ];
 
 /**
- * Primary landing hero introducing TradeCrest Trading Academy and its online curriculum.
+ * Primary landing hero introducing TradeCrest Trading Academy's Online & Offline courses.
  */
-export function HeroSection({ totalCourses = 8 }) {
+export function HeroSection() {
   const scrollToSection = (event, id) => {
     event.preventDefault();
     const target = document.getElementById(id);
@@ -36,19 +36,27 @@ export function HeroSection({ totalCourses = 8 }) {
               <Video size={13} aria-hidden="true" />
               Live Online Classes
             </Badge>
-            <Badge variant="emerald">Beginner to Professional</Badge>
+            <Badge variant="emerald">
+              <Award size={13} aria-hidden="true" />
+              5 Years Mentor Support
+            </Badge>
+            <Badge variant="amber">
+              <Sparkles size={13} aria-hidden="true" />
+              Offline Coming Soon · ₹5,000 Off
+            </Badge>
           </div>
 
           <h1 className="tc-hero__title">
-            Master Trading from Beginner to{' '}
-            <span>Professional Execution</span>
+            Master Trading from Basics to{' '}
+            <span>Equity &amp; Derivatives</span>
           </h1>
 
           <p className="tc-hero__subtitle">
             {academyInfo.fullName} offers structured{' '}
-            <strong>live online trading classes</strong> designed to take you from market
-            foundations to institutional price action, quantitative risk management, and
-            professional derivatives strategies.
+            <strong>Basics &amp; Equity (BEQ)</strong> and{' '}
+            <strong>Basics, Equity &amp; Derivatives</strong> programs — all courses are
+            taken by a <strong>NISM Certified Mentor (Series VIII)</strong> and include{' '}
+            <strong>5 years mentor support</strong>.
           </p>
 
           <div className="tc-hero__actions">
@@ -58,7 +66,7 @@ export function HeroSection({ totalCourses = 8 }) {
               className="tc-btn tc-btn--primary"
             >
               <BookOpen size={18} aria-hidden="true" />
-              Explore {totalCourses} Trading Courses
+              Explore Online &amp; Offline Courses
               <ArrowRight size={16} className="tc-btn__arrow" aria-hidden="true" />
             </a>
             <a
@@ -73,15 +81,15 @@ export function HeroSection({ totalCourses = 8 }) {
           <ul className="tc-hero__highlights">
             <li>
               <CheckCircle2 size={16} aria-hidden="true" />
-              <span>Live interactive mentorship</span>
+              <span>{academyInfo.mentorCredential.title} (Series VIII)</span>
             </li>
             <li>
               <CheckCircle2 size={16} aria-hidden="true" />
-              <span>Risk-first curriculum</span>
+              <span>5 years mentor support</span>
             </li>
             <li>
               <CheckCircle2 size={16} aria-hidden="true" />
-              <span>No tips or false promises</span>
+              <span>₹5,000 inaugural offer on offline</span>
             </li>
           </ul>
         </div>
@@ -89,7 +97,7 @@ export function HeroSection({ totalCourses = 8 }) {
         <aside className="tc-hero__panel" aria-label="Academy overview card">
           <div className="tc-hero__panel-header">
             <span className="tc-hero__panel-kicker">Program Snapshot</span>
-            <Badge variant="emerald">Online Batches</Badge>
+            <Badge variant="emerald">5-Yr Support</Badge>
           </div>
 
           <div className="tc-hero__chart-strip" aria-hidden="true">
@@ -131,30 +139,39 @@ export function HeroSection({ totalCourses = 8 }) {
 
           <dl className="tc-hero__stats">
             <div className="tc-hero__stat">
-              <dt>Curriculum Scope</dt>
-              <dd>{totalCourses} Structured Trading Courses</dd>
+              <dt>Online Courses (Enrolling Now)</dt>
+              <dd>BEQ (₹15,000) · Equity &amp; Derivatives (₹20,000)</dd>
             </div>
             <div className="tc-hero__stat">
-              <dt>Class Format</dt>
-              <dd>Live Online Interactive Sessions</dd>
+              <dt>Online Class Timing</dt>
+              <dd>Mon, Wed, Fri · 9:30 PM – 10:30 PM</dd>
             </div>
             <div className="tc-hero__stat">
-              <dt>Batch Schedule</dt>
+              <dt>Offline Batches (Coming Soon)</dt>
               <dd className="tc-hero__stat--accent">
                 <CalendarDays size={15} aria-hidden="true" />
-                Weekday &amp; Weekend Sessions
+                Weekday &amp; Weekend · ₹5,000 Off Offer
               </dd>
             </div>
             <div className="tc-hero__stat">
-              <dt>Skill Levels</dt>
-              <dd>Beginner, Intermediate, Advanced &amp; Professional</dd>
+              <dt>Mentorship &amp; Certification</dt>
+              <dd>
+                {academyInfo.mentorCredential.title} ·{' '}
+                {academyInfo.mentorCredential.certification}
+              </dd>
+            </div>
+            <div className="tc-hero__stat">
+              <dt>Registration &amp; Support</dt>
+              <dd>
+                Reg. No: {academyInfo.mentorCredential.registrationNumber} · 5 Years Support
+              </dd>
             </div>
           </dl>
 
           <div className="tc-hero__panel-footer">
             <p>
-              Covering Equities, Price Action, Smart Money, Quantitative Risk, Psychology,
-              Intraday/Swing, F&amp;O Pro Spreads, and Global Markets.
+              Inaugural Offer: ₹5,000 off across all offline courses (BEQ &amp; Basics,
+              Equity &amp; Derivatives).
             </p>
           </div>
         </aside>

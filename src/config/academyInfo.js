@@ -27,6 +27,11 @@ export const academyInfo = {
     officeHours: 'Monday – Saturday, 9:30 AM – 5:30 PM IST',
     marketLabHours: 'Live Market Desk: 9:15 AM – 3:30 PM (NSE Trading Days)',
   },
+  mentorCredential: {
+    title: 'NISM Certified Mentor',
+    certification: 'NISM Equity Derivatives Series VIII',
+    registrationNumber: 'NISM-202500202644',
+  },
   navigation: [
     { label: 'Home', path: '/', sectionId: 'top' },
     { label: 'Courses', path: '/#courses', sectionId: 'courses' },

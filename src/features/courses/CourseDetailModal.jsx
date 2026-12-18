@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
-import { BookOpen, CheckCircle2, Clock, Info, Video, X } from 'lucide-react';
+import { Award, CalendarDays, CheckCircle2, Clock, Info, ShieldCheck, Sparkles, Video, X } from 'lucide-react';
+import { academyInfo } from '../../config/academyInfo';
 import { Badge } from '../../components/common/Badge';
 import './CourseDetailModal.css';
 
 /**
- * Accessible modal showing detailed syllabus modules and outcomes for a selected course.
+ * Accessible modal showing batch schedules, fees, 5 years mentor support,
+ * outcomes, and full syllabus modules for a selected course.
  */
 export function CourseDetailModal({ course, onClose }) {
   useEffect(() => {
@@ -39,9 +41,18 @@ export function CourseDetailModal({ course, onClose }) {
         <div className="tc-modal__header">
           <div>
             <div className="tc-modal__badges">
-              <Badge variant="emerald">{course.category}</Badge>
+              <Badge variant={course.mode === 'online' ? 'emerald' : 'navy'}>
+                {course.deliveryMode}
+              </Badge>
               <Badge variant="default">{course.code}</Badge>
-              <Badge variant="amber">{course.batchSchedule}</Badge>
+              {course.isComingSoon ? (
+                <span className="tc-coming-soon-pill">
+                  <span className="tc-coming-soon-pill__dot" aria-hidden="true" />
+                  Coming Soon
+                </span>
+              ) : (
+                <Badge variant="emerald">{course.statusLabel}</Badge>
+              )}
             </div>
             <h2 id="course-modal-title" className="tc-modal__title">
               {course.title}
@@ -69,16 +80,71 @@ export function CourseDetailModal({ course, onClose }) {
               </strong>
             </div>
             <div>
-              <span>Level</span>
+              <span>Fee</span>
               <strong>
-                <BookOpen size={14} aria-hidden="true" /> {course.level}
+                {course.offerFee ? (
+                  <>
+                    <del className="tc-modal__old-fee">{course.fee}</del> {course.offerFee}{' '}
+                    <span className="tc-modal__offer-tag">({course.offerDiscount})</span>
+                  </>
+                ) : (
+                  course.fee
+                )}
               </strong>
             </div>
             <div>
-              <span>Class Format</span>
+              <span>Support</span>
               <strong>
-                <Video size={14} aria-hidden="true" /> {course.deliveryMode}
+                <Award size={14} aria-hidden="true" /> {course.mentorSupport}
               </strong>
+            </div>
+          </div>
+
+          <div className="tc-modal__mentor-banner">
+            <ShieldCheck size={16} aria-hidden="true" />
+            <span>
+              <strong>Course Taken By:</strong> {academyInfo.mentorCredential.title} ·{' '}
+              {academyInfo.mentorCredential.certification} (Reg. No:{' '}
+              {academyInfo.mentorCredential.registrationNumber})
+            </span>
+          </div>
+
+          {course.offerLabel && (
+            <div className="tc-modal__offer-banner">
+              <Sparkles size={16} aria-hidden="true" />
+              <span>
+                <strong>{course.offerLabel}:</strong> Pay {course.offerFee} instead of{' '}
+                {course.fee} when offline batches open.
+              </span>
+            </div>
+          )}
+
+          <div className="tc-modal__section">
+            <h3>Batch Timings &amp; Schedule</h3>
+            <div className="tc-modal__batches">
+              {course.batches.map((batch) => (
+                <div key={batch.name} className="tc-modal__batch-card">
+                  <div className="tc-modal__batch-head">
+                    <strong>{batch.name}</strong>
+                    <Badge variant="default">{batch.duration}</Badge>
+                  </div>
+                  <p>
+                    <CalendarDays size={14} aria-hidden="true" />
+                    {batch.days} · {batch.timing}
+                  </p>
+                  <p className="tc-modal__batch-fee">
+                    <Video size={14} aria-hidden="true" />
+                    Fee:{' '}
+                    {batch.offerFee ? (
+                      <>
+                        <del>{batch.fee}</del> <strong>{batch.offerFee}</strong> (Inaugural Offer)
+                      </>
+                    ) : (
+                      <strong>{batch.fee}</strong>
+                    )}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -117,7 +183,9 @@ export function CourseDetailModal({ course, onClose }) {
           <div className="tc-modal__notice">
             <Info size={17} aria-hidden="true" />
             <p>
-              Interested in joining our next live online batch for this course?{' '}
+              {course.isComingSoon
+                ? 'Offline batches are launching soon with a ₹5,000 Inaugural Offer. '
+                : 'Ready to join our next live online batch? '}
               <a
                 href="#contact"
                 onClick={(e) => {
@@ -130,7 +198,7 @@ export function CourseDetailModal({ course, onClose }) {
               >
                 Contact our admissions desk
               </a>{' '}
-              for upcoming batch dates and timings.
+              for upcoming batch dates and seat reservation.
             </p>
           </div>
         </div>

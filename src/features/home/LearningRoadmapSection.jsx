@@ -11,7 +11,7 @@ export function LearningRoadmapSection({ steps }) {
         <SectionHeader
           eyebrow="Beginner to Professional"
           title="4-Stage Trading Mastery Roadmap"
-          subtitle="Progress step by step from foundational market mechanics to quantitative risk management and professional multi-leg trading strategies."
+          subtitle="Progress step by step through Equity Basics, Price Action, and Derivatives — supported by 5 years of ongoing mentorship."
           align="center"
         />
 

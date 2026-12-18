@@ -37,7 +37,8 @@ export function Footer() {
           </a>
           <p className="tc-footer__desc">{academyInfo.description}</p>
           <p className="tc-footer__status">
-            Live Online Classes · Beginner to Professional
+            {academyInfo.mentorCredential.title} · Series VIII (
+            {academyInfo.mentorCredential.registrationNumber})
           </p>
         </div>
 
@@ -58,31 +59,26 @@ export function Footer() {
         </div>
 
         <div>
-          <h3 className="tc-footer__heading">Core Curriculum</h3>
+          <h3 className="tc-footer__heading">Courses</h3>
           <ul className="tc-footer__list">
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Stock Market Foundations
+                Online: Basics &amp; Equity (BEQ)
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Candlesticks &amp; Chart Reading
+                Online: Basics, Equity &amp; Derivatives
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Price Action &amp; Smart Money
+                Offline: Basics &amp; Equity (BEQ)
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Quantitative Risk &amp; Psychology
-              </a>
-            </li>
-            <li>
-              <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                F&amp;O Pro Strategies &amp; Hedging
+                Offline: Basics, Equity &amp; Derivatives
               </a>
             </li>
           </ul>

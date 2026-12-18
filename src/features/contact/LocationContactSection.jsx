@@ -8,7 +8,7 @@ import './LocationContactSection.css';
 const INITIAL_FORM = {
   fullName: '',
   phone: '',
-  interestedCourse: 'Stock Market & Investing Foundations',
+  interestedCourse: 'Online — Basics & Equity (BEQ)',
   message: '',
 };
 
@@ -135,13 +135,17 @@ export function LocationContactSection({ courses = [] }) {
               >
                 {courses.length > 0 ? (
                   courses.map((course) => (
-                    <option key={course.id} value={course.title}>
-                      {course.code} — {course.title}
+                    <option
+                      key={course.id}
+                      value={`${course.category} — ${course.title}`}
+                    >
+                      {course.mode === 'online' ? 'Online' : 'Offline (Coming Soon)'} —{' '}
+                      {course.title} ({course.offerFee ? `${course.offerFee} w/ ₹5,000 Off` : course.fee})
                     </option>
                   ))
                 ) : (
-                  <option value="Stock Market & Investing Foundations">
-                    TC-101 — Stock Market &amp; Investing Foundations
+                  <option value="Online — Basics & Equity (BEQ)">
+                    Online — Basics &amp; Equity (BEQ) (₹15,000)
                   </option>
                 )}
               </select>
