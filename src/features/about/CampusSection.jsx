@@ -15,7 +15,7 @@ export function CampusSection({ highlights }) {
           <SectionHeader
             eyebrow="How We Teach"
             title="Live Online Classes Today, Offline Batches Coming Soon"
-            subtitle="Choose convenient evening online classes or pre-register for upcoming weekday and weekend offline batches — every course comes with 5 years mentor support."
+            subtitle="Choose convenient live online classes or pre-register for upcoming weekday and weekend offline batches — every course comes with 5 years mentor support."
           />
 
           <div className="tc-campus__status-card">

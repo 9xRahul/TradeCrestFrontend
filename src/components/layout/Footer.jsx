@@ -63,22 +63,22 @@ export function Footer() {
           <ul className="tc-footer__list">
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Online: Basics &amp; Equity (BEQ)
+                Online: Essential BEQ
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Online: Basics, Equity &amp; Derivatives
+                Online: Pro. BEQ
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Offline: Basics &amp; Equity (BEQ)
+                Offline: Essential BEQ
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Offline: Basics, Equity &amp; Derivatives
+                Offline: Pro. BEQ
               </a>
             </li>
           </ul>

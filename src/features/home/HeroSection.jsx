@@ -53,10 +53,10 @@ export function HeroSection() {
 
           <p className="tc-hero__subtitle">
             {academyInfo.fullName} offers structured{' '}
-            <strong>Basics &amp; Equity (BEQ)</strong> and{' '}
-            <strong>Basics, Equity &amp; Derivatives</strong> programs — all courses are
-            taken by a <strong>NISM Certified Mentor (Series VIII)</strong> and include{' '}
-            <strong>5 years mentor support</strong>.
+            <strong>Essential BEQ (Basics &amp; Equity)</strong> and{' '}
+            <strong>Pro. BEQ (Basics, Equity &amp; Derivatives)</strong> programs — all
+            courses are taken by a <strong>NISM Certified Mentor (Series VIII)</strong>{' '}
+            and include <strong>5 years mentor support</strong>.
           </p>
 
           <div className="tc-hero__actions">
@@ -140,7 +140,7 @@ export function HeroSection() {
           <dl className="tc-hero__stats">
             <div className="tc-hero__stat">
               <dt>Online Courses (Enrolling Now)</dt>
-              <dd>BEQ (₹15,000) · Equity &amp; Derivatives (₹20,000)</dd>
+              <dd>Essential BEQ (₹15,000) · Pro. BEQ (₹20,000)</dd>
             </div>
             <div className="tc-hero__stat">
               <dt>Online Class Timing</dt>
@@ -170,8 +170,8 @@ export function HeroSection() {
 
           <div className="tc-hero__panel-footer">
             <p>
-              Inaugural Offer: ₹5,000 off across all offline courses (BEQ &amp; Basics,
-              Equity &amp; Derivatives).
+              Inaugural Offer: ₹5,000 off across all offline courses (Essential BEQ &amp;
+              Pro. BEQ).
             </p>
           </div>
         </aside>

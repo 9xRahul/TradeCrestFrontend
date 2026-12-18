@@ -22,7 +22,7 @@ export const academyPillars = [
     id: 'pillar-3',
     title: 'Online & Offline Flexibility',
     description:
-      'Join live online Mon/Wed/Fri evening batches right now, or reserve early for upcoming Weekday and Weekend offline classroom batches.',
+      'Join live online Mon/Wed/Fri batches right now, or reserve early for upcoming Weekday and Weekend offline classroom batches.',
     icon: 'BookOpen',
   },
   {
@@ -84,7 +84,7 @@ export const studentReviews = [
   {
     id: 'review-1',
     name: 'Arjun Nair',
-    course: 'Basics & Equity (BEQ) · Online Batch',
+    course: 'Essential BEQ · Online Batch',
     rating: 5,
     comment:
       'The 9:30 PM Mon–Wed–Fri online batch fit effortlessly after my office hours. Starting from order types and moving into clean price action gave me total clarity.',
@@ -92,7 +92,7 @@ export const studentReviews = [
   {
     id: 'review-2',
     name: 'Meera Krishnan',
-    course: 'Basics, Equity & Derivatives · Online Batch',
+    course: 'Pro. BEQ · Online Batch',
     rating: 5,
     comment:
       'Option Greeks and Open Interest always felt confusing until this 2.5-month course. Having 5 years of mentor support gives me confidence even after classes end.',
@@ -100,7 +100,7 @@ export const studentReviews = [
   {
     id: 'review-3',
     name: 'Fasil Rahman',
-    course: 'Basics & Equity (BEQ) · Online Batch',
+    course: 'Essential BEQ · Online Batch',
     rating: 5,
     comment:
       'No false hype or tip selling—just structured chart reading, risk-to-reward math, and real feedback on my trade logs during live sessions.',
@@ -108,10 +108,10 @@ export const studentReviews = [
   {
     id: 'review-4',
     name: 'Sneha Thomas',
-    course: 'Basics, Equity & Derivatives · Online Batch',
+    course: 'Pro. BEQ · Online Batch',
     rating: 4,
     comment:
-      'Great progression from beginner basics to equity swing setups and F&O hedging. The mentor Q&A and evening schedule made learning consistent and practical.',
+      'Great progression from beginner basics to equity swing setups and F&O hedging. The mentor Q&A and structured schedule made learning consistent and practical.',
   },
 ];
 
@@ -120,13 +120,13 @@ export const faqItems = [
     id: 'faq-1',
     question: 'What are the schedules for Online Courses?',
     answer:
-      'Both Online courses run on Monday, Wednesday, and Friday from 9:30 PM to 10:30 PM. Basics & Equity (BEQ) is 2 months (₹15,000), and Basics, Equity & Derivatives is 2.5 months (₹20,000).',
+      'Both Online courses run on Monday, Wednesday, and Friday from 9:30 PM to 10:30 PM. Essential BEQ (Basics & Equity) is 2 months (₹15,000), and Pro. BEQ (Basics, Equity & Derivatives) is 2.5 months (₹20,000).',
   },
   {
     id: 'faq-2',
     question: 'When do Offline Courses start and what is the Inaugural Offer?',
     answer:
-      'Our Offline Courses are launching soon with a ₹5,000 Inaugural Offer off all offline programs. Weekday batches run Mon–Fri (11:00 AM–1:00 PM) and Weekend batches run Sat & Sun (10:00 AM–1:30 PM). BEQ is 1 month (₹20,000, ₹15,000 with offer) and Basics, Equity & Derivatives is 1.5 months (₹25,000, ₹20,000 with offer).',
+      'Our Offline Courses are launching soon with a ₹5,000 Inaugural Offer off all offline programs. Weekday batches run Mon–Fri (11:00 AM–1:00 PM) and Weekend batches run Sat & Sun (10:00 AM–1:30 PM). Essential BEQ is 1 month (₹20,000, ₹15,000 with offer) and Pro. BEQ is 1.5 months (₹25,000, ₹20,000 with offer).',
   },
   {
     id: 'faq-3',

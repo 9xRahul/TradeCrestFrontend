@@ -25,7 +25,7 @@ export function CoursesCatalog({
   showFilters = true,
   eyebrow = 'Curriculum · Beginner to Professional',
   title = 'Online & Offline Trading Courses',
-  subtitle = 'Start right away with live online evening batches, or explore our upcoming weekday and weekend offline batches — all classes are taken by our NISM Certified Mentor (Series VIII) with 5 years mentor support.',
+  subtitle = 'Start right away with live online batches, or explore our upcoming weekday and weekend offline batches — all classes are taken by our NISM Certified Mentor (Series VIII) with 5 years mentor support.',
 }) {
   const onlineCourses = courses.filter((course) => course.mode === 'online');
   const offlineCourses = courses.filter((course) => course.mode === 'offline');

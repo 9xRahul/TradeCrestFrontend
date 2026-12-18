@@ -8,7 +8,7 @@ const QUICK_TOPICS = [
   {
     label: 'Online Courses (₹15k / ₹20k)',
     message:
-      'Hi TradeCrest Academy! Please share details for the Mon/Wed/Fri 9:30 PM Online Courses (Basics & Equity or Equity & Derivatives).',
+      'Hi TradeCrest Academy! Please share details for the Mon/Wed/Fri 9:30 PM Online Courses (Essential BEQ or Pro. BEQ).',
   },
   {
     label: 'Offline ₹5,000 Offer',

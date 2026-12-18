@@ -22,11 +22,11 @@ export const CERTIFIED_MENTOR_LABEL = 'Taught by NISM Certified Mentor (Series V
 
 export const coursesData = [
   {
-    id: 'online-beq',
+    id: 'online-essential-beq',
     slug: 'online-basics-and-equity',
-    code: 'BEQ · Online',
+    code: 'Essential BEQ · Online',
     mode: 'online',
-    title: 'Basics & Equity (BEQ)',
+    title: 'Basics & Equity (Essential BEQ)',
     category: 'Online Courses',
     level: 'Beginner to Professional',
     deliveryMode: 'Live Online Classes',
@@ -41,7 +41,7 @@ export const coursesData = [
     prerequisites: 'None — designed for beginners and aspiring equity traders.',
     batches: [
       {
-        name: 'Evening Online Batch',
+        name: 'Online Batch',
         days: 'Monday, Wednesday, Friday',
         timing: '9:30 PM to 10:30 PM',
         duration: '2 Months',
@@ -82,11 +82,11 @@ export const coursesData = [
     ],
   },
   {
-    id: 'online-bed',
+    id: 'online-pro-beq',
     slug: 'online-basics-equity-and-derivatives',
-    code: 'BED · Online',
+    code: 'Pro. BEQ · Online',
     mode: 'online',
-    title: 'Basics, Equity & Derivatives',
+    title: 'Basics, Equity & Derivatives (Pro. BEQ)',
     category: 'Online Courses',
     level: 'Beginner to Professional',
     deliveryMode: 'Live Online Classes',
@@ -101,7 +101,7 @@ export const coursesData = [
     prerequisites: 'None — starts from fundamentals and progresses to professional F&O.',
     batches: [
       {
-        name: 'Evening Online Batch',
+        name: 'Online Batch',
         days: 'Monday, Wednesday, Friday',
         timing: '9:30 PM to 10:30 PM',
         duration: '2.5 Months',
@@ -142,11 +142,11 @@ export const coursesData = [
     ],
   },
   {
-    id: 'offline-beq',
+    id: 'offline-essential-beq',
     slug: 'offline-basics-and-equity',
-    code: 'BEQ · Offline',
+    code: 'Essential BEQ · Offline',
     mode: 'offline',
-    title: 'Basics & Equity (BEQ)',
+    title: 'Basics & Equity (Essential BEQ)',
     category: 'Offline Courses',
     level: 'Beginner to Professional',
     deliveryMode: 'In-Person Classroom',
@@ -214,11 +214,11 @@ export const coursesData = [
     ],
   },
   {
-    id: 'offline-bed',
+    id: 'offline-pro-beq',
     slug: 'offline-basics-equity-and-derivatives',
-    code: 'BED · Offline',
+    code: 'Pro. BEQ · Offline',
     mode: 'offline',
-    title: 'Basics, Equity & Derivatives',
+    title: 'Basics, Equity & Derivatives (Pro. BEQ)',
     category: 'Offline Courses',
     level: 'Beginner to Professional',
     deliveryMode: 'In-Person Classroom',

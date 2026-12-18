@@ -8,7 +8,7 @@ import './LocationContactSection.css';
 const INITIAL_FORM = {
   fullName: '',
   phone: '',
-  interestedCourse: 'Online — Basics & Equity (BEQ)',
+  interestedCourse: 'Online Courses — Basics & Equity (Essential BEQ)',
   message: '',
 };
 
@@ -144,8 +144,8 @@ export function LocationContactSection({ courses = [] }) {
                     </option>
                   ))
                 ) : (
-                  <option value="Online — Basics & Equity (BEQ)">
-                    Online — Basics &amp; Equity (BEQ) (₹15,000)
+                  <option value="Online Courses — Basics & Equity (Essential BEQ)">
+                    Online — Basics &amp; Equity (Essential BEQ) (₹15,000)
                   </option>
                 )}
               </select>
