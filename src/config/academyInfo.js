@@ -5,6 +5,8 @@
 export const academyInfo = {
   name: 'TradeTorque',
   fullName: 'TradeTorque Trading Academy',
+  domain: 'www.tradetorqueacademy.com',
+  website: 'https://www.tradetorqueacademy.com',
   shortTag: 'Unlock Yourself',
   tagline: 'Learn the Stock Market the Right Way: Calm, Clear, Disciplined.',
   description:
@@ -20,8 +22,8 @@ export const academyInfo = {
     landmark: 'Thodupuzha, Kerala 685608',
   },
   contact: {
-    email: 'admissions@tradetorque.in',
-    refundEmail: 'refund@tradetorque.in',
+    email: 'admissions@tradetorqueacademy.com',
+    refundEmail: 'refund@tradetorqueacademy.com',
     phone: '+91 80751 56886',
     whatsapp: '918075156886',
     whatsappDefaultMessage:
