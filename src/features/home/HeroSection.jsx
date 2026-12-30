@@ -59,20 +59,20 @@ export function HeroSection() {
 
           <div className="tc-hero__actions">
             <a
-              href="#demo"
-              onClick={(e) => scrollToSection(e, 'demo')}
+              href="#courses"
+              onClick={(e) => scrollToSection(e, 'courses')}
               className="tc-btn tc-btn--primary"
             >
               <BookOpen size={18} aria-hidden="true" />
-              Book Free 15-Min Demo Class
+              Explore Courses
               <ArrowRight size={16} className="tc-btn__arrow" aria-hidden="true" />
             </a>
             <a
-              href="#courses"
-              onClick={(e) => scrollToSection(e, 'courses')}
+              href="#contact"
+              onClick={(e) => scrollToSection(e, 'contact')}
               className="tc-btn tc-btn--secondary"
             >
-              Explore Curriculum
+              Contact Admissions
             </a>
           </div>
 

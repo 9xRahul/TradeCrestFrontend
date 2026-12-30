@@ -98,22 +98,22 @@ export function Navbar() {
             );
           })}
           <a
-            href="#demo"
+            href="#courses"
             className="tc-navbar__mobile-location"
-            onClick={(e) => handleSectionNav(e, 'demo')}
+            onClick={(e) => handleSectionNav(e, 'courses')}
           >
-            <span>Book Free Demo</span>
+            <span>View Courses</span>
             <ArrowRight size={15} aria-hidden="true" />
           </a>
         </nav>
 
         <div className="tc-navbar__actions">
           <a
-            href="#demo"
+            href="#courses"
             className="tc-navbar__location-pill"
-            onClick={(e) => handleSectionNav(e, 'demo')}
+            onClick={(e) => handleSectionNav(e, 'courses')}
           >
-            <span>Book Free Demo</span>
+            <span>View Courses</span>
             <ArrowRight size={14} aria-hidden="true" />
           </a>
 

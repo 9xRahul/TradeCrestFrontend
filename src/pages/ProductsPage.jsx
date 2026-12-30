@@ -1,4 +1,6 @@
-import { BookMarked, Bot, CheckCircle2, Globe } from 'lucide-react';
+import { BookMarked, Bot, CheckCircle2 } from 'lucide-react';
+import forexAlgoLogo from '../assets/forex-algo-logo.png';
+import indianAlgoLogo from '../assets/indian-algo-logo.png';
 import { Badge } from '../components/common/Badge';
 import { PageBanner } from '../components/common/PageBanner';
 import { SectionHeader } from '../components/common/SectionHeader';
@@ -8,8 +10,11 @@ import './ProductsPage.css';
 
 const PRODUCT_ICONS = {
   'product-trading-journal': BookMarked,
-  'product-algo-indian': Bot,
-  'product-algo-forex': Globe,
+};
+
+const PRODUCT_LOGOS = {
+  'product-algo-indian': indianAlgoLogo,
+  'product-algo-forex': forexAlgoLogo,
 };
 
 /**
@@ -48,6 +53,7 @@ export function ProductsPage() {
           <div className="tc-products-grid">
             {products.map((product) => {
               const Icon = PRODUCT_ICONS[product.id] || Bot;
+              const logoSrc = PRODUCT_LOGOS[product.id];
               return (
                 <article
                   key={product.id}
@@ -57,8 +63,21 @@ export function ProductsPage() {
                 >
                   <div className="tc-product-card__top">
                     <div className="tc-product-card__title-group">
-                      <span className="tc-product-card__icon" aria-hidden="true">
-                        <Icon size={20} />
+                      <span
+                        className={`tc-product-card__icon ${
+                          logoSrc ? 'tc-product-card__icon--image' : ''
+                        }`}
+                        aria-hidden={!logoSrc}
+                      >
+                        {logoSrc ? (
+                          <img
+                            src={logoSrc}
+                            alt=""
+                            className="tc-product-card__icon-img"
+                          />
+                        ) : (
+                          <Icon size={20} />
+                        )}
                       </span>
                       <div>
                         <span className="tc-product-card__num">

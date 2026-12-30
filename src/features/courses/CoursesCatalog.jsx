@@ -1,4 +1,7 @@
-import { Award, Building2, Coins, Globe, Layers, Sparkles, TrendingUp, UserCheck, Video } from 'lucide-react';
+import { Award, Building2, Layers, Sparkles, UserCheck, Video } from 'lucide-react';
+import cryptoLogo from '../../assets/crypto-logo.png';
+import forexLogo from '../../assets/forex-algo-logo.png';
+import indianLogo from '../../assets/indian-algo-logo.png';
 import { Badge } from '../../components/common/Badge';
 import { SectionHeader } from '../../components/common/SectionHeader';
 import { COURSE_SUBDIVISIONS, INAUGURAL_OFFER, MENTOR_SUPPORT_LABEL } from '../../data/coursesData';
@@ -6,6 +9,12 @@ import { CourseCard } from './CourseCard';
 import { CourseDetailModal } from './CourseDetailModal';
 import { CourseFilterBar } from './CourseFilterBar';
 import './CoursesCatalog.css';
+
+const SUBDIVISION_LOGOS = {
+  'sub-indian-market': indianLogo,
+  'sub-forex': forexLogo,
+  'sub-crypto': cryptoLogo,
+};
 
 /**
  * Interactive courses catalog displaying Online Courses first,
@@ -38,54 +47,62 @@ export function CoursesCatalog({
 
         {/* Courses Subdivisions: Indian Market (Stocks & Derivatives), Forex (Coming Soon), Crypto (Coming Soon) */}
         <div className="tc-subdivisions" aria-label="Course Market Subdivisions">
-          {COURSE_SUBDIVISIONS.map((sub) => (
-            <article
-              key={sub.id}
-              className={`tc-subdivision-card ${
-                sub.isComingSoon ? 'tc-subdivision-card--soon' : 'tc-subdivision-card--active'
-              }`}
-            >
-              <div className="tc-subdivision-card__head">
-                <div className="tc-subdivision-card__title-wrap">
-                  <span className="tc-subdivision-card__icon" aria-hidden="true">
-                    {sub.id === 'sub-indian-market' ? (
-                      <TrendingUp size={18} />
-                    ) : sub.id === 'sub-forex' ? (
-                      <Globe size={18} />
-                    ) : (
-                      <Coins size={18} />
-                    )}
-                  </span>
-                  <h3>{sub.title}</h3>
+          {COURSE_SUBDIVISIONS.map((sub) => {
+            const logoSrc = SUBDIVISION_LOGOS[sub.id];
+            return (
+              <article
+                key={sub.id}
+                className={`tc-subdivision-card ${
+                  sub.isComingSoon ? 'tc-subdivision-card--soon' : 'tc-subdivision-card--active'
+                }`}
+              >
+                <div className="tc-subdivision-card__head">
+                  <div className="tc-subdivision-card__title-wrap">
+                    <span
+                      className={`tc-subdivision-card__icon ${
+                        logoSrc ? 'tc-subdivision-card__icon--image' : ''
+                      }`}
+                      aria-hidden="true"
+                    >
+                      {logoSrc && (
+                        <img
+                          src={logoSrc}
+                          alt=""
+                          className="tc-subdivision-card__icon-img"
+                        />
+                      )}
+                    </span>
+                    <h3>{sub.title}</h3>
+                  </div>
+
+                  {sub.isComingSoon ? (
+                    <span className="tc-coming-soon-pill">
+                      <span className="tc-coming-soon-pill__dot" aria-hidden="true" />
+                      {sub.status}
+                    </span>
+                  ) : (
+                    <Badge variant="emerald">{sub.status}</Badge>
+                  )}
                 </div>
 
-                {sub.isComingSoon ? (
-                  <span className="tc-coming-soon-pill">
-                    <span className="tc-coming-soon-pill__dot" aria-hidden="true" />
-                    {sub.status}
-                  </span>
-                ) : (
-                  <Badge variant="emerald">{sub.status}</Badge>
+                <p className="tc-subdivision-card__desc">{sub.description}</p>
+
+                {sub.tracks.length > 0 && (
+                  <div className="tc-subdivision-tracks">
+                    {sub.tracks.map((track) => (
+                      <div key={track.name} className="tc-subdivision-track">
+                        <strong>
+                          <Layers size={13} aria-hidden="true" />
+                          {track.name}
+                        </strong>
+                        <span>{track.detail}</span>
+                      </div>
+                    ))}
+                  </div>
                 )}
-              </div>
-
-              <p className="tc-subdivision-card__desc">{sub.description}</p>
-
-              {sub.tracks.length > 0 && (
-                <div className="tc-subdivision-tracks">
-                  {sub.tracks.map((track) => (
-                    <div key={track.name} className="tc-subdivision-track">
-                      <strong>
-                        <Layers size={13} aria-hidden="true" />
-                        {track.name}
-                      </strong>
-                      <span>{track.detail}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
         {showFilters && (

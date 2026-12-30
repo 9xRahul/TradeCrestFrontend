@@ -18,7 +18,7 @@ import { academyService } from '../services/academyService';
  * Main landing page view aligned with Website Contents:
  * Learners explore the academy story, philosophy, 5-step journey curve,
  * and all 10 course modules before seeing batch pricing, followed by the
- * 100% refund promise, Live Trading Floor, 15-min Demo booking, Reviews, FAQ, and Contact.
+ * 100% refund promise, Live Trading Floor, Reviews, FAQ, and Contact.
  */
 export function HomePage({ initialSection = null }) {
   const { hash } = useLocation();
@@ -45,7 +45,6 @@ export function HomePage({ initialSection = null }) {
   const campusHighlights = academyService.getCampusHighlights();
   const refundPromise = academyService.getRefundPromise();
   const liveTradingFloor = academyService.getLiveTradingFloor();
-  const demoClassInfo = academyService.getDemoClassInfo();
   const reviews = academyService.getStudentReviews();
   const faqItems = academyService.getFaqItems();
 
@@ -82,7 +81,6 @@ export function HomePage({ initialSection = null }) {
       <DemoAndFloorSection
         refundPromise={refundPromise}
         tradingFloor={liveTradingFloor}
-        demoClass={demoClassInfo}
       />
       <CampusSection highlights={campusHighlights} />
       <ReviewsSection reviews={reviews} />

@@ -25,7 +25,7 @@ export const academyInfo = {
     phone: '+91 80751 56886',
     whatsapp: '918075156886',
     whatsappDefaultMessage:
-      'Hi TradeTorque Academy! I would like to know more about your trading courses, 15-minute free demo class, and upcoming batches.',
+      'Hi TradeTorque Academy! I would like to know more about your trading courses and upcoming batches.',
     officeHours: 'Monday – Saturday, 9:30 AM – 5:30 PM IST',
     marketLabHours: 'Live Trading Floor (Tue & Thu): 9:00 AM – 3:30 PM IST',
   },

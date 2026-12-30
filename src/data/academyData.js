@@ -1,7 +1,7 @@
 /**
  * Content for TradeTorque Trading Academy:
  * Brand story, audience tracks, differentiators, 5-stage learning journey,
- * 10 structured course modules, refund promise, Live Trading Floor, 15-min Demo,
+ * 10 structured course modules, refund promise, Live Trading Floor,
  * reviews, and FAQs.
  */
 
@@ -227,18 +227,6 @@ export const liveTradingFloor = {
     { label: 'Schedule', value: 'Tuesdays and Thursdays, 9:00 AM to 3:30 PM' },
     { label: 'Seats', value: 'Limited, so please reserve yours at least one day in advance.' },
     { label: 'Access', value: 'Free for the first two weeks, then available through a subscription.' },
-  ],
-};
-
-export const demoClassInfo = {
-  eyebrow: 'Free 15-Minute Session',
-  title: 'Book Your Free 15-Minute Demo Class',
-  description:
-    "Not sure if trading is right for you? Schedule a TradeTorque mentor for a free, no-pressure 15-minute session. You'll see how price really moves, how we build a trader's mindset, and what your learning path could look like. Pick a time that suits you, and take the first step toward unlocking yourself.",
-  slots: [
-    'Weekday Evening (7:30 PM – 9:00 PM IST)',
-    'Weekday Morning (10:30 AM – 12:30 PM IST)',
-    'Weekend Slot (Sat/Sun 10:00 AM – 1:00 PM IST)',
   ],
 };
 

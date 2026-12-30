@@ -5,7 +5,6 @@ import {
   academyStory,
   campusHighlights,
   courseModulesList,
-  demoClassInfo,
   faqItems,
   learningRoadmap,
   liveTradingFloor,
@@ -80,10 +79,6 @@ export const academyService = {
 
   getLiveTradingFloor() {
     return liveTradingFloor;
-  },
-
-  getDemoClassInfo() {
-    return demoClassInfo;
   },
 
   getWebinars() {

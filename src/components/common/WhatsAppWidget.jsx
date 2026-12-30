@@ -7,19 +7,19 @@ import './WhatsAppWidget.css';
 
 const QUICK_TOPICS = [
   {
-    label: 'Free 15-Min Demo Class',
-    message:
-      'Hi TradeTorque Academy! I would like to schedule my free 15-minute demo class with a mentor.',
-  },
-  {
     label: 'Online Courses & One-to-One',
     message:
-      'Hi TradeTorque Academy! Please share details for the Mon, Wed, Fri 9:30 PM Online Courses or One-to-One Mentorship (₹50,000).',
+      'Hi TradeTorque Academy! Please share details for the Mon, Wed, Fri 9:30 PM Online Courses or One-to-One Mentorship.',
   },
   {
     label: 'Offline ₹5,000 Offer',
     message:
       'Hi TradeTorque Academy! I would like to know more about the upcoming Offline batches (Weekday Mon/Wed/Fri or Weekend Sat/Sun) with the ₹5,000 Inaugural Offer.',
+  },
+  {
+    label: '5-Yr Mentor Support',
+    message:
+      'Hi TradeTorque Academy! I want to know more about the 5 years mentor support and which course fits me best.',
   },
 ];
 

@@ -41,7 +41,10 @@ h6 {
   color: inherit;
 }
 
-p {
+p,
+dl,
+dt,
+dd {
   margin: 0;
 }
 
