@@ -81,7 +81,7 @@ export function ProductsPage() {
                       </span>
                       <div>
                         <span className="tc-product-card__num">
-                          {product.number} · {product.category}
+                          {product.category}
                         </span>
                       </div>
                     </div>
