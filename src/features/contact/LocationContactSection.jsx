@@ -8,34 +8,70 @@ import './LocationContactSection.css';
 const INITIAL_FORM = {
   fullName: '',
   phone: '',
-  interestedCourse: 'Online Courses — Basics & Equity (Essential BEQ)',
+  interestedCourse: 'Online Courses — Fundamentals & Equity',
   message: '',
 };
 
 /**
- * Displays Thodupuzha, Kerala (685608) location details and a backend-ready
- * inquiry preview form (runs locally in static mode without requiring a server).
+ * Displays office details and a backend-ready inquiry form
+ * (runs locally in static mode without requiring a server).
  */
 export function LocationContactSection({ courses = [] }) {
-  const [formData, setFormData] = useState(INITIAL_FORM);
+  const savedLead = academyService.getSavedLead();
+  const [formData, setFormData] = useState({
+    ...INITIAL_FORM,
+    fullName: savedLead.fullName || '',
+    phone: savedLead.phone || '',
+  });
   const [submissionNote, setSubmissionNote] = useState(null);
+  const [waError, setWaError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === 'fullName') {
+      setWaError('');
+      academyService.saveLead({ fullName: value });
+    } else if (name === 'phone') {
+      academyService.saveLead({ phone: value });
+    }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
     setIsSubmitting(true);
+    setWaError('');
     try {
+      academyService.saveLead({
+        fullName: formData.fullName.trim(),
+        phone: formData.phone.trim(),
+      });
       const response = await academyService.submitInquiry(formData);
       setSubmissionNote(response.message);
-      setFormData(INITIAL_FORM);
+      setFormData((prev) => ({ ...prev, message: '' }));
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleWhatsAppInquiry = () => {
+    const name = formData.fullName.trim();
+    const phone = formData.phone.trim();
+    if (!name) {
+      setWaError('Please enter your name in the enquiry form before sending on WhatsApp.');
+      document.getElementById('fullName')?.focus();
+      return;
+    }
+    setWaError('');
+    const phoneText = phone ? ` (Phone: ${phone})` : '';
+    const extraMsg = formData.message.trim() ? ` Notes: ${formData.message.trim()}` : '';
+    const text = `Hi TradeTorque Academy! Inquiry from ${name}${phoneText} regarding ${formData.interestedCourse}.${extraMsg}`;
+    window.open(
+      `https://wa.me/${academyInfo.contact.whatsapp}?text=${encodeURIComponent(text)}`,
+      '_blank',
+      'noopener,noreferrer'
+    );
   };
 
   return (
@@ -134,18 +170,26 @@ export function LocationContactSection({ courses = [] }) {
                 onChange={handleChange}
               >
                 {courses.length > 0 ? (
-                  courses.map((course) => (
-                    <option
-                      key={course.id}
-                      value={`${course.category} — ${course.title}`}
-                    >
-                      {course.mode === 'online' ? 'Online' : 'Offline (Coming Soon)'} —{' '}
-                      {course.title} ({course.offerFee ? `${course.offerFee} w/ ₹5,000 Off` : course.fee})
-                    </option>
-                  ))
+                  courses.map((course) => {
+                    const modeTag =
+                      course.mode === 'online'
+                        ? 'Online'
+                        : course.mode === 'offline'
+                          ? 'Offline (Coming Soon)'
+                          : '1-on-1 Mentorship';
+                    return (
+                      <option
+                        key={course.id}
+                        value={`${course.category} — ${course.title}`}
+                      >
+                        {modeTag} — {course.title} (
+                        {course.offerFee ? `${course.offerFee} w/ ₹5,000 Off` : course.fee})
+                      </option>
+                    );
+                  })
                 ) : (
-                  <option value="Online Courses — Basics & Equity (Essential BEQ)">
-                    Online — Basics &amp; Equity (Essential BEQ) (₹15,000)
+                  <option value="Online Courses — Fundamentals & Equity">
+                    Online — Fundamentals &amp; Equity (Essential · ₹15,000)
                   </option>
                 )}
               </select>
@@ -163,14 +207,30 @@ export function LocationContactSection({ courses = [] }) {
               />
             </div>
 
-            <button
-              type="submit"
-              className="tc-contact__submit"
-              disabled={isSubmitting}
-            >
-              <Send size={16} aria-hidden="true" />
-              {isSubmitting ? 'Sending Inquiry...' : 'Submit Inquiry'}
-            </button>
+            <div className="tc-contact__actions">
+              <button
+                type="submit"
+                className="tc-contact__submit"
+                disabled={isSubmitting}
+              >
+                <Send size={16} aria-hidden="true" />
+                {isSubmitting ? 'Sending Inquiry...' : 'Submit Inquiry'}
+              </button>
+
+              <button
+                type="button"
+                className="tc-contact__wa-btn"
+                onClick={handleWhatsAppInquiry}
+              >
+                Send on WhatsApp
+              </button>
+            </div>
+
+            {waError && (
+              <p className="tc-contact__error" role="alert">
+                {waError}
+              </p>
+            )}
 
             {submissionNote && (
               <div className="tc-contact__feedback" role="status">

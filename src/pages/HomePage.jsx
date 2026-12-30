@@ -3,6 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { CampusSection } from '../features/about/CampusSection';
 import { LocationContactSection } from '../features/contact/LocationContactSection';
 import { CoursesCatalog } from '../features/courses/CoursesCatalog';
+import { AcademyStorySection } from '../features/home/AcademyStorySection';
+import { CourseModulesSection } from '../features/home/CourseModulesSection';
+import { DemoAndFloorSection } from '../features/home/DemoAndFloorSection';
 import { FaqSection } from '../features/home/FaqSection';
 import { HeroSection } from '../features/home/HeroSection';
 import { LearningRoadmapSection } from '../features/home/LearningRoadmapSection';
@@ -12,8 +15,10 @@ import { useCourses } from '../hooks/useCourses';
 import { academyService } from '../services/academyService';
 
 /**
- * Main single-page academy view composing all sections:
- * Hero, Pillars, Foundational Courses, Roadmap, Teaching Format, FAQs, and Contact.
+ * Main landing page view aligned with Website Contents:
+ * Learners explore the academy story, philosophy, 5-step journey curve,
+ * and all 10 course modules before seeing batch pricing, followed by the
+ * 100% refund promise, Live Trading Floor, 15-min Demo booking, Reviews, FAQ, and Contact.
  */
 export function HomePage({ initialSection = null }) {
   const { hash } = useLocation();
@@ -32,9 +37,15 @@ export function HomePage({ initialSection = null }) {
     error,
   } = useCourses();
 
+  const story = academyService.getAcademyStory();
+  const whoIsItFor = academyService.getWhoIsItFor();
   const pillars = academyService.getAcademyPillars();
   const roadmap = academyService.getLearningRoadmap();
+  const courseModules = academyService.getCourseModulesList();
   const campusHighlights = academyService.getCampusHighlights();
+  const refundPromise = academyService.getRefundPromise();
+  const liveTradingFloor = academyService.getLiveTradingFloor();
+  const demoClassInfo = academyService.getDemoClassInfo();
   const reviews = academyService.getStudentReviews();
   const faqItems = academyService.getFaqItems();
 
@@ -51,8 +62,11 @@ export function HomePage({ initialSection = null }) {
 
   return (
     <>
-      <HeroSection totalCourses={courses.length || 8} />
+      <HeroSection />
+      <AcademyStorySection story={story} audience={whoIsItFor} />
       <PillarsSection pillars={pillars} />
+      <LearningRoadmapSection steps={roadmap} />
+      <CourseModulesSection modules={courseModules} />
       <CoursesCatalog
         courses={filteredCourses}
         categories={categories}
@@ -65,7 +79,11 @@ export function HomePage({ initialSection = null }) {
         isLoading={isLoading}
         error={error}
       />
-      <LearningRoadmapSection steps={roadmap} />
+      <DemoAndFloorSection
+        refundPromise={refundPromise}
+        tradingFloor={liveTradingFloor}
+        demoClass={demoClassInfo}
+      />
       <CampusSection highlights={campusHighlights} />
       <ReviewsSection reviews={reviews} />
       <FaqSection items={faqItems} />

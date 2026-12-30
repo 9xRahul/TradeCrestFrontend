@@ -1,22 +1,34 @@
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
-import footerLogoImg from '../../assets/tradecrest-footer-logo.jpg';
+import footerLogoImg from '../../assets/tradetorque-footer-logo.png';
 import { academyInfo } from '../../config/academyInfo';
 import './Footer.css';
 
 /**
- * Site-wide footer with smooth section links, foundational track summary,
+ * Site-wide footer with smooth section links, page route links, course links,
  * academy office address, and educational disclaimer.
  */
 export function Footer() {
   const currentYear = new Date().getFullYear();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   const scrollToSection = (event, sectionId) => {
     event.preventDefault();
-    if (sectionId === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
+    const runScroll = () => {
+      if (sectionId === 'top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    if (pathname !== '/') {
+      navigate('/');
+      setTimeout(runScroll, 60);
+    } else {
+      runScroll();
     }
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -46,13 +58,17 @@ export function Footer() {
           <h3 className="tc-footer__heading">Explore</h3>
           <ul className="tc-footer__list">
             {academyInfo.navigation.map((item) => (
-              <li key={item.sectionId}>
-                <a
-                  href={`#${item.sectionId}`}
-                  onClick={(e) => scrollToSection(e, item.sectionId)}
-                >
-                  {item.label}
-                </a>
+              <li key={item.label}>
+                {item.sectionId ? (
+                  <a
+                    href={`#${item.sectionId}`}
+                    onClick={(e) => scrollToSection(e, item.sectionId)}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link to={item.path}>{item.label}</Link>
+                )}
               </li>
             ))}
           </ul>
@@ -63,22 +79,32 @@ export function Footer() {
           <ul className="tc-footer__list">
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Online: Essential BEQ
+                Online: Essential (Fundamentals &amp; Equity)
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Online: Pro. BEQ
+                Online: Pro (Equity &amp; Derivatives)
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Offline: Essential BEQ
+                Offline: Essential (Fundamentals &amp; Equity)
               </a>
             </li>
             <li>
               <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
-                Offline: Pro. BEQ
+                Offline: Pro (Equity &amp; Derivatives)
+              </a>
+            </li>
+            <li>
+              <a href="#courses" onClick={(e) => scrollToSection(e, 'courses')}>
+                One-to-One Mentorship
+              </a>
+            </li>
+            <li>
+              <a href="#trading-floor" onClick={(e) => scrollToSection(e, 'trading-floor')}>
+                Live Trading Floor (Tue &amp; Thu)
               </a>
             </li>
           </ul>

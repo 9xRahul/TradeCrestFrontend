@@ -2,23 +2,24 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Send, X } from 'lucide-react';
 import { academyInfo } from '../../config/academyInfo';
+import { academyService } from '../../services/academyService';
 import './WhatsAppWidget.css';
 
 const QUICK_TOPICS = [
   {
-    label: 'Online Courses (₹15k / ₹20k)',
+    label: 'Free 15-Min Demo Class',
     message:
-      'Hi TradeCrest Academy! Please share details for the Mon/Wed/Fri 9:30 PM Online Courses (Essential BEQ or Pro. BEQ).',
+      'Hi TradeTorque Academy! I would like to schedule my free 15-minute demo class with a mentor.',
+  },
+  {
+    label: 'Online Courses & One-to-One',
+    message:
+      'Hi TradeTorque Academy! Please share details for the Mon, Wed, Fri 9:30 PM Online Courses or One-to-One Mentorship (₹50,000).',
   },
   {
     label: 'Offline ₹5,000 Offer',
     message:
-      'Hi TradeCrest Academy! I would like to reserve/know more about the upcoming Offline batches with the ₹5,000 Inaugural Offer.',
-  },
-  {
-    label: '5-Yr Mentor Support',
-    message:
-      'Hi TradeCrest Academy! I want to know more about the 5 years mentor support and which batch fits me best.',
+      'Hi TradeTorque Academy! I would like to know more about the upcoming Offline batches (Weekday Mon/Wed/Fri or Weekend Sat/Sun) with the ₹5,000 Inaugural Offer.',
   },
 ];
 
@@ -58,8 +59,17 @@ export function WhatsAppWidget() {
 
   const handleOpenWhatsApp = (event) => {
     event.preventDefault();
-    const text = message.trim() || academyInfo.contact.whatsappDefaultMessage;
-    const url = `https://wa.me/${academyInfo.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+    const baseText = message.trim() || academyInfo.contact.whatsappDefaultMessage;
+    const lead = academyService.getSavedLead();
+    const savedName = (lead.fullName || '').trim();
+    const hasNameInText = /name:/i.test(baseText);
+    const nameSuffix =
+      savedName && !hasNameInText
+        ? `\nName: ${savedName}${lead.phone?.trim() ? `, Phone: ${lead.phone.trim()}` : ''}`
+        : '';
+    const url = `https://wa.me/${academyInfo.contact.whatsapp}?text=${encodeURIComponent(
+      `${baseText}${nameSuffix}`
+    )}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

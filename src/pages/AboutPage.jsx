@@ -5,7 +5,7 @@ import { PillarsSection } from '../features/home/PillarsSection';
 import { academyService } from '../services/academyService';
 
 /**
- * Academy philosophy, Thodupuzha classroom facilities, and FAQ page.
+ * Academy philosophy, teaching formats, and FAQ page.
  */
 export function AboutPage() {
   const pillars = academyService.getAcademyPillars();
@@ -15,9 +15,9 @@ export function AboutPage() {
   return (
     <>
       <PageBanner
-        eyebrow="About TradeCrest"
-        title="Disciplined Trading Education Built for Clarity"
-        subtitle="Learn how our live online mentorship builds analytical independence without false shortcuts or tip-selling."
+        eyebrow="About TradeTorque"
+        title="Calm, Clear, Disciplined Trading Education"
+        subtitle="Learn how our mentor-led programs build market clarity and analytical independence without false shortcuts or tip-selling."
       />
       <CampusSection highlights={campusHighlights} />
       <PillarsSection pillars={pillars} />

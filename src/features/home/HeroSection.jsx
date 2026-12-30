@@ -1,4 +1,4 @@
-import { ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, Sparkles, Video } from 'lucide-react';
+import { ArrowRight, Award, BookOpen, CheckCircle2, Sparkles, Video } from 'lucide-react';
 import { academyInfo } from '../../config/academyInfo';
 import { Badge } from '../../components/common/Badge';
 import './HeroSection.css';
@@ -16,7 +16,7 @@ const MINI_CANDLES = [
 ];
 
 /**
- * Primary landing hero introducing TradeCrest Trading Academy's Online & Offline courses.
+ * Primary landing hero introducing TradeTorque Trading Academy.
  */
 export function HeroSection() {
   const scrollToSection = (event, id) => {
@@ -42,46 +42,44 @@ export function HeroSection() {
             </Badge>
             <Badge variant="amber">
               <Sparkles size={13} aria-hidden="true" />
-              Offline Coming Soon · ₹5,000 Off
+              100% Fee Refund Promise
             </Badge>
           </div>
 
           <h1 className="tc-hero__title">
-            Master Trading from Basics to{' '}
-            <span>Equity &amp; Derivatives</span>
+            Learn the Stock Market the Right Way:{' '}
+            <span>Calm, Clear, Disciplined.</span>
           </h1>
 
           <p className="tc-hero__subtitle">
-            {academyInfo.fullName} offers structured{' '}
-            <strong>Essential BEQ (Basics &amp; Equity)</strong> and{' '}
-            <strong>Pro. BEQ (Basics, Equity &amp; Derivatives)</strong> programs — all
-            courses are taken by a <strong>NISM Certified Mentor (Series VIII)</strong>{' '}
-            and include <strong>5 years mentor support</strong>.
+            {academyInfo.description} Every course is taught by our{' '}
+            <strong>NISM Certified Mentor (Research Analyst &amp; Series VIII)</strong>{' '}
+            with <strong>5 years mentor support</strong>.
           </p>
 
           <div className="tc-hero__actions">
             <a
-              href="#courses"
-              onClick={(e) => scrollToSection(e, 'courses')}
+              href="#demo"
+              onClick={(e) => scrollToSection(e, 'demo')}
               className="tc-btn tc-btn--primary"
             >
               <BookOpen size={18} aria-hidden="true" />
-              Explore Online &amp; Offline Courses
+              Book Free 15-Min Demo Class
               <ArrowRight size={16} className="tc-btn__arrow" aria-hidden="true" />
             </a>
             <a
-              href="#contact"
-              onClick={(e) => scrollToSection(e, 'contact')}
+              href="#courses"
+              onClick={(e) => scrollToSection(e, 'courses')}
               className="tc-btn tc-btn--secondary"
             >
-              Contact Admissions
+              Explore Curriculum
             </a>
           </div>
 
           <ul className="tc-hero__highlights">
             <li>
               <CheckCircle2 size={16} aria-hidden="true" />
-              <span>{academyInfo.mentorCredential.title} (Series VIII)</span>
+              <span>{academyInfo.mentorCredential.title}</span>
             </li>
             <li>
               <CheckCircle2 size={16} aria-hidden="true" />
@@ -89,7 +87,7 @@ export function HeroSection() {
             </li>
             <li>
               <CheckCircle2 size={16} aria-hidden="true" />
-              <span>₹5,000 inaugural offer on offline</span>
+              <span>Process over predictions · Zero stock tips</span>
             </li>
           </ul>
         </div>
@@ -139,30 +137,20 @@ export function HeroSection() {
 
           <dl className="tc-hero__stats">
             <div className="tc-hero__stat">
-              <dt>Online Courses (Enrolling Now)</dt>
-              <dd>Essential BEQ (₹15,000) · Pro. BEQ (₹20,000)</dd>
+              <dt>Structured Curriculum</dt>
+              <dd>10 Modules · Foundation to Independence</dd>
             </div>
             <div className="tc-hero__stat">
-              <dt>Online Class Timing</dt>
-              <dd>Mon, Wed, Fri · 9:30 PM – 10:30 PM</dd>
+              <dt>Learning Tracks</dt>
+              <dd>Online, Offline (Coming Soon) &amp; 1-on-1</dd>
             </div>
             <div className="tc-hero__stat">
-              <dt>Offline Batches (Coming Soon)</dt>
-              <dd className="tc-hero__stat--accent">
-                <CalendarDays size={15} aria-hidden="true" />
-                Weekday &amp; Weekend · ₹5,000 Off Offer
-              </dd>
-            </div>
-            <div className="tc-hero__stat">
-              <dt>Mentorship &amp; Certification</dt>
-              <dd>
-                {academyInfo.mentorCredential.title} ·{' '}
-                {academyInfo.mentorCredential.certification}
-              </dd>
+              <dt>Mentor Certification</dt>
+              <dd>{academyInfo.mentorCredential.certification}</dd>
             </div>
             <div className="tc-hero__stat">
               <dt>Registration &amp; Support</dt>
-              <dd>
+              <dd className="tc-hero__stat--accent">
                 Reg. No: {academyInfo.mentorCredential.registrationNumber} · 5 Years Support
               </dd>
             </div>
@@ -170,8 +158,7 @@ export function HeroSection() {
 
           <div className="tc-hero__panel-footer">
             <p>
-              Inaugural Offer: ₹5,000 off across all offline courses (Essential BEQ &amp;
-              Pro. BEQ).
+              Read our approach, 5-step learning journey, and 10 course modules below before viewing fees.
             </p>
           </div>
         </aside>

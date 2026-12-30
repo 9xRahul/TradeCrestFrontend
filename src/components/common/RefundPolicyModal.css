@@ -1,0 +1,54 @@
+.tc-refund-modal__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-emerald-600);
+  margin-bottom: 0.4rem;
+}
+
+.tc-refund-modal__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-size: 0.92rem;
+  color: var(--color-text-secondary);
+}
+
+.tc-refund-modal__intro {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.tc-refund-modal__section h3 {
+  font-size: 1rem;
+  color: var(--color-navy-900);
+  margin-bottom: 0.45rem;
+}
+
+.tc-refund-modal__section p + p,
+.tc-refund-modal__section ul + p,
+.tc-refund-modal__section p + ul {
+  margin-top: 0.45rem;
+}
+
+.tc-refund-modal__section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-left: 0.25rem;
+}
+
+.tc-refund-modal__section li::before {
+  content: '• ';
+  color: var(--color-emerald-600);
+  font-weight: 700;
+}
+
+.tc-refund-modal__note {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}

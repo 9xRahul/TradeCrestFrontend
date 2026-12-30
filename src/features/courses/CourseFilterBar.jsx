@@ -1,15 +1,12 @@
-import { Search } from 'lucide-react';
 import './CourseFilterBar.css';
 
 /**
- * Category filter tabs and text search input for the courses catalog.
+ * Category filter tabs for the courses catalog.
  */
 export function CourseFilterBar({
   categories,
   selectedCategory,
   onSelectCategory,
-  searchQuery,
-  onSearchChange,
 }) {
   return (
     <div className="tc-filter-bar">
@@ -29,17 +26,6 @@ export function CourseFilterBar({
             </button>
           );
         })}
-      </div>
-
-      <div className="tc-filter-bar__search">
-        <Search size={16} aria-hidden="true" className="tc-filter-bar__search-icon" />
-        <input
-          type="search"
-          value={searchQuery}
-          onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search courses (e.g., candlestick, risk, options)..."
-          aria-label="Search trading courses"
-        />
       </div>
     </div>
   );

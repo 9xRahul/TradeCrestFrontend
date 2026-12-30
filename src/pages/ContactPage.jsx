@@ -15,7 +15,7 @@ export function ContactPage() {
     <>
       <PageBanner
         eyebrow="Contact & Office"
-        title="Connect With TradeCrest Academy"
+        title="Connect With TradeTorque Academy"
         subtitle="Reach our admissions desk for upcoming live online class schedules, syllabus details, and general inquiries."
       />
       <LocationContactSection courses={courses} />

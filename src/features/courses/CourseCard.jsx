@@ -59,7 +59,7 @@ export function CourseCard({ course, onSelectCourse }) {
               <strong>{batch.name}</strong>
               <span>
                 <Clock size={13} aria-hidden="true" />
-                {batch.duration}
+                {batch.duration} · {batch.totalHours}
               </span>
             </div>
             <div className="tc-batch-row__schedule">
@@ -67,6 +67,12 @@ export function CourseCard({ course, onSelectCourse }) {
               <span>
                 {batch.days} · {batch.timing}
               </span>
+            </div>
+            <div className="tc-batch-row__meta">
+              <span>{batch.hoursPerClass}</span>
+              <span>{batch.hoursPerWeek}</span>
+              <span>{batch.numClasses}</span>
+              {batch.remarks && <span className="tc-batch-row__remark">{batch.remarks}</span>}
             </div>
           </div>
         ))}

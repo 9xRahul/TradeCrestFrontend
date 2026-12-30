@@ -41,15 +41,16 @@
 }
 
 .tc-filter-bar__tab--active {
-  background-color: var(--color-navy-900);
-  color: var(--color-text-inverse);
-  border-color: var(--color-navy-900);
-  box-shadow: 0 4px 12px rgba(11, 19, 36, 0.18);
+  background-color: var(--color-emerald-600);
+  color: #ffffff;
+  border-color: var(--color-emerald-600);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
 }
 
 .tc-filter-bar__tab--active:hover {
-  background-color: var(--color-navy-800);
-  color: var(--color-text-inverse);
+  background-color: var(--color-emerald-500);
+  border-color: var(--color-emerald-500);
+  color: #ffffff;
 }
 
 .tc-filter-bar__search {

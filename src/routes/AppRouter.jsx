@@ -1,12 +1,14 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { MainLayout } from '../components/layout/MainLayout';
+import { CalculatorsPage } from '../pages/CalculatorsPage';
 import { HomePage } from '../pages/HomePage';
 import { NotFoundPage } from '../pages/NotFoundPage';
+import { ProductsPage } from '../pages/ProductsPage';
+import { WebinarsPage } from '../pages/WebinarsPage';
 
 /**
  * Central client-side router.
- * All primary sections render on the unified HomePage and scroll directly to
- * the matching section when accessed by route or anchor.
+ * Home sections render on HomePage; standalone tools & hubs live on dedicated routes.
  */
 export function AppRouter() {
   return (
@@ -15,8 +17,11 @@ export function AppRouter() {
         <Route path="/" element={<MainLayout />}>
           <Route index element={<HomePage />} />
           <Route path="courses" element={<HomePage initialSection="courses" />} />
-          <Route path="about" element={<HomePage initialSection="academy" />} />
+          <Route path="about" element={<HomePage initialSection="about" />} />
           <Route path="contact" element={<HomePage initialSection="contact" />} />
+          <Route path="calculators" element={<CalculatorsPage />} />
+          <Route path="webinars" element={<WebinarsPage />} />
+          <Route path="products" element={<ProductsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

@@ -74,9 +74,9 @@ export function CourseDetailModal({ course, onClose }) {
 
           <div className="tc-modal__meta-grid">
             <div>
-              <span>Duration</span>
+              <span>Duration &amp; Hours</span>
               <strong>
-                <Clock size={14} aria-hidden="true" /> {course.duration}
+                <Clock size={14} aria-hidden="true" /> {course.duration} · {course.totalHours}
               </strong>
             </div>
             <div>
@@ -114,7 +114,8 @@ export function CourseDetailModal({ course, onClose }) {
               <Sparkles size={16} aria-hidden="true" />
               <span>
                 <strong>{course.offerLabel}:</strong> Pay {course.offerFee} instead of{' '}
-                {course.fee} when offline batches open.
+                {course.fee}
+                {course.mode === 'offline' ? ' when offline batches open.' : ' during our inaugural offer.'}
               </span>
             </div>
           )}
@@ -126,11 +127,17 @@ export function CourseDetailModal({ course, onClose }) {
                 <div key={batch.name} className="tc-modal__batch-card">
                   <div className="tc-modal__batch-head">
                     <strong>{batch.name}</strong>
-                    <Badge variant="default">{batch.duration}</Badge>
+                    <Badge variant="default">
+                      {batch.duration} · {batch.totalHours}
+                    </Badge>
                   </div>
                   <p>
                     <CalendarDays size={14} aria-hidden="true" />
                     {batch.days} · {batch.timing}
+                  </p>
+                  <p className="tc-modal__batch-hours">
+                    {batch.hoursPerClass} · {batch.hoursPerWeek} · {batch.numClasses}
+                    {batch.remarks ? ` · ${batch.remarks}` : ''}
                   </p>
                   <p className="tc-modal__batch-fee">
                     <Video size={14} aria-hidden="true" />

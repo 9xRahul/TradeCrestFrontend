@@ -26,7 +26,7 @@ export function CoursesPage() {
   return (
     <>
       <PageBanner
-        eyebrow="Basic Trading Curriculum"
+        eyebrow="Structured Trading Curriculum"
         title="Foundational Trading Courses"
         subtitle="Browse all foundational trading courses offered through our live online classes. Click any course to inspect its modules and outcomes."
       />
@@ -42,7 +42,7 @@ export function CoursesPage() {
         isLoading={isLoading}
         error={error}
         eyebrow="8 Core Modules"
-        title="All Basic Courses"
+        title="All Courses"
         subtitle="Filter by subject area or search by topic to inspect module outcomes and prerequisites."
       />
       <LearningRoadmapSection steps={roadmap} />

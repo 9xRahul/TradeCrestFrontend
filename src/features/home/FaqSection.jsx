@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { RefundPolicyModal } from '../../components/common/RefundPolicyModal';
 import { SectionHeader } from '../../components/common/SectionHeader';
 import './FaqSection.css';
 
@@ -8,18 +9,19 @@ import './FaqSection.css';
  */
 export function FaqSection({ items }) {
   const [openId, setOpenId] = useState(items[0]?.id || null);
+  const [refundOpen, setRefundOpen] = useState(false);
 
   const toggleItem = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <section className="section section--muted">
+    <section id="faq" className="section section--muted">
       <div className="container tc-faq__container">
         <SectionHeader
           eyebrow="Common Questions"
           title="Frequently Asked Questions"
-          subtitle="Clear answers about our Online & Offline batch timings, ₹5,000 Inaugural Offer, and 5 years mentor support."
+          subtitle="Clear answers about who this course is for, schedules, mentor support, SEBI disclaimer, and our 100% refund policy."
           align="center"
         />
 
@@ -37,12 +39,32 @@ export function FaqSection({ items }) {
                   <span>{item.question}</span>
                   <ChevronDown size={18} className="tc-faq-item__chevron" aria-hidden="true" />
                 </button>
-                {isOpen && <p className="tc-faq-item__answer">{item.answer}</p>}
+                {isOpen && (
+                  <div className="tc-faq-item__answer">
+                    <p>
+                      {item.answer}
+                      {item.hasRefundPolicyLink && (
+                        <>
+                          <button
+                            type="button"
+                            className="tc-faq-item__link-btn"
+                            onClick={() => setRefundOpen(true)}
+                          >
+                            Detailed Refund Policy
+                          </button>
+                          .
+                        </>
+                      )}
+                    </p>
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
       </div>
+
+      <RefundPolicyModal isOpen={refundOpen} onClose={() => setRefundOpen(false)} />
     </section>
   );
 }

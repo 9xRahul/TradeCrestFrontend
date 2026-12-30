@@ -1,13 +1,14 @@
 /**
- * Central informational metadata for TradeCrest Trading Academy.
+ * Central informational metadata for TradeTorque Trading Academy.
  * Update address, timings, or navigation links in one place.
  */
 export const academyInfo = {
-  name: 'TradeCrest',
-  fullName: 'TradeCrest Trading Academy',
-  tagline: 'Structured Market Education. Built on Discipline.',
+  name: 'TradeTorque',
+  fullName: 'TradeTorque Trading Academy',
+  shortTag: 'Unlock Yourself',
+  tagline: 'Learn the Stock Market the Right Way: Calm, Clear, Disciplined.',
   description:
-    'A structured trading academy offering live online classes focused on market fundamentals, technical analysis, price action, and disciplined risk management.',
+    'TradeTorque teaches beginners, active traders, long-term investors and F&O learners how markets actually work. You learn a process you can rely on, not tips you have to chase.',
   location: {
     city: 'Thodupuzha',
     district: 'Idukki',
@@ -15,29 +16,33 @@ export const academyInfo = {
     pinCode: '685608',
     country: 'India',
     shortAddress: 'Thodupuzha, Kerala 685608',
-    fullAddress: 'TradeCrest Academy, Thodupuzha, Idukki District, Kerala 685608, India',
+    fullAddress: 'TradeTorque Academy, Thodupuzha, Idukki District, Kerala 685608, India',
     landmark: 'Thodupuzha, Kerala 685608',
   },
   contact: {
-    email: 'admissions@tradecrestacademy.in',
-    phone: '+91 4862 000 000',
-    whatsapp: '914862000000',
+    email: 'admissions@tradetorque.in',
+    refundEmail: 'refund@tradetorque.in',
+    phone: '+91 80751 56886',
+    whatsapp: '918075156886',
     whatsappDefaultMessage:
-      'Hi TradeCrest Academy! I would like to know more about your trading courses and upcoming live online batches.',
+      'Hi TradeTorque Academy! I would like to know more about your trading courses, 15-minute free demo class, and upcoming batches.',
     officeHours: 'Monday – Saturday, 9:30 AM – 5:30 PM IST',
-    marketLabHours: 'Live Market Desk: 9:15 AM – 3:30 PM (NSE Trading Days)',
+    marketLabHours: 'Live Trading Floor (Tue & Thu): 9:00 AM – 3:30 PM IST',
   },
   mentorCredential: {
     title: 'NISM Certified Mentor',
-    certification: 'NISM Equity Derivatives Series VIII',
+    certification: 'NISM Research Analyst & NISM Equity Derivatives (Series VIII)',
     registrationNumber: 'NISM-202500202644',
   },
   navigation: [
     { label: 'Home', path: '/', sectionId: 'top' },
+    { label: 'About Us', path: '/#about', sectionId: 'about' },
     { label: 'Courses', path: '/#courses', sectionId: 'courses' },
-    { label: 'Academy', path: '/#academy', sectionId: 'academy' },
+    { label: 'Calculators', path: '/calculators', sectionId: null },
+    { label: 'Webinars', path: '/webinars', sectionId: null },
+    { label: 'Products', path: '/products', sectionId: null },
     { label: 'Contact', path: '/#contact', sectionId: 'contact' },
   ],
   disclaimer:
-    'TradeCrest Trading Academy provides financial market education and analytical training only. We are not a SEBI-registered investment advisor or portfolio manager, and no course constitutes personalized investment advice.',
+    'TradeTorque is a stock market education platform. We do not provide investment advice, stock tips or buy/sell recommendations, and we are not a SEBI-registered investment adviser or research analyst. Investments in securities markets are subject to market risks. Read all related documents carefully before investing. Past performance is not indicative of future returns. All examples used in training are for educational purposes only.',
 };

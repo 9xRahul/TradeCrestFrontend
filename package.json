@@ -1,9 +1,9 @@
 {
-  "name": "tradecrest-frontend",
+  "name": "tradetorque-frontend",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "TradeCrest Trading Academy informational web application (React JS, clean architecture, backend-ready for Node.js & MongoDB).",
+  "description": "TradeTorque Trading Academy informational web application (React JS, clean architecture, backend-ready for Node.js & MongoDB).",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

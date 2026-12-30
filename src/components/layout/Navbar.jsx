@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
-import logoImg from '../../assets/tradecrest-logo.png';
+import logoImg from '../../assets/tradetorque-logo.png';
 import markImg from '../../assets/tradecrest-mark.png';
 import { academyInfo } from '../../config/academyInfo';
 import './Navbar.css';
 
 /**
- * Primary top navigation bar with smooth same-page section scrolling.
+ * Primary top navigation bar supporting both same-page section scrolling
+ * and standalone page routes (such as Calculators).
  */
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,35 +66,54 @@ export function Navbar() {
           className={`tc-navbar__nav ${menuOpen ? 'tc-navbar__nav--open' : ''}`}
           aria-label="Primary navigation"
         >
-          {academyInfo.navigation.map((item) => (
-            <a
-              key={item.sectionId}
-              href={`#${item.sectionId}`}
-              onClick={(e) => handleSectionNav(e, item.sectionId)}
-              className={`tc-navbar__link ${
-                activeSection === item.sectionId ? 'tc-navbar__link--active' : ''
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+          {academyInfo.navigation.map((item) => {
+            if (!item.sectionId) {
+              const isRouteActive = pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setMenuOpen(false)}
+                  className={`tc-navbar__link ${
+                    isRouteActive ? 'tc-navbar__link--active' : ''
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            }
+
+            const isSectionActive = pathname === '/' && activeSection === item.sectionId;
+            return (
+              <a
+                key={item.sectionId}
+                href={`#${item.sectionId}`}
+                onClick={(e) => handleSectionNav(e, item.sectionId)}
+                className={`tc-navbar__link ${
+                  isSectionActive ? 'tc-navbar__link--active' : ''
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
           <a
-            href="#courses"
+            href="#demo"
             className="tc-navbar__mobile-location"
-            onClick={(e) => handleSectionNav(e, 'courses')}
+            onClick={(e) => handleSectionNav(e, 'demo')}
           >
-            <span>View Courses</span>
+            <span>Book Free Demo</span>
             <ArrowRight size={15} aria-hidden="true" />
           </a>
         </nav>
 
         <div className="tc-navbar__actions">
           <a
-            href="#courses"
+            href="#demo"
             className="tc-navbar__location-pill"
-            onClick={(e) => handleSectionNav(e, 'courses')}
+            onClick={(e) => handleSectionNav(e, 'demo')}
           >
-            <span>View Courses</span>
+            <span>Book Free Demo</span>
             <ArrowRight size={14} aria-hidden="true" />
           </a>
 

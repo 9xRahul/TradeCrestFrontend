@@ -1,7 +1,10 @@
 .tc-page-banner {
-  background: linear-gradient(155deg, var(--color-navy-950) 0%, var(--color-navy-900) 100%);
-  color: var(--color-text-inverse);
-  padding: 3.25rem 0;
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.1), transparent 46%),
+    rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: 3rem 0;
 }
 
 .tc-page-banner__eyebrow {
@@ -10,18 +13,19 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--color-emerald-400);
+  color: var(--color-emerald-600);
   margin-bottom: 0.55rem;
 }
 
 .tc-page-banner__title {
   font-size: clamp(1.8rem, 3.4vw, 2.5rem);
   font-weight: 800;
+  color: var(--color-navy-900);
   margin-bottom: 0.7rem;
 }
 
 .tc-page-banner__subtitle {
   max-width: 680px;
-  color: var(--color-text-inverse-muted);
+  color: var(--color-text-secondary);
   font-size: 1.02rem;
 }

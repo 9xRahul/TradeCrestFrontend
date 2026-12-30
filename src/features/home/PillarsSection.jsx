@@ -1,24 +1,33 @@
-import { BookOpen, Compass, ShieldCheck, Users } from 'lucide-react';
+import {
+  Award,
+  BarChart3,
+  BookOpen,
+  CheckCircle2,
+  Compass,
+  ShieldCheck,
+} from 'lucide-react';
 import { SectionHeader } from '../../components/common/SectionHeader';
 import './PillarsSection.css';
 
 const ICON_MAP = {
-  Users,
-  ShieldCheck,
+  Award,
+  BarChart3,
   BookOpen,
+  CheckCircle2,
   Compass,
+  ShieldCheck,
 };
 
 /**
- * Highlights the four core educational principles of TradeCrest Academy.
+ * Highlights the six core differentiators of TradeTorque Academy.
  */
 export function PillarsSection({ pillars }) {
   return (
-    <section className="section">
+    <section className="section section--muted">
       <div className="container">
         <SectionHeader
-          eyebrow="Our Approach"
-          title="Why Learn Trading at TradeCrest?"
+          eyebrow="Our Edge"
+          title="What Makes TradeTorque Different?"
           subtitle="We focus on structured fundamentals, clear chart interpretation, and strict risk control rather than hype or market tips."
           align="center"
         />

@@ -5,11 +5,11 @@ import { academyInfo } from '../../config/academyInfo';
 import './CampusSection.css';
 
 /**
- * Highlights TradeCrest's Online & Offline batch formats and 5-Year Mentor Support.
+ * Highlights TradeTorque's Online, Offline, and 1-on-1 batch formats and 5-Year Mentor Support.
  */
 export function CampusSection({ highlights }) {
   return (
-    <section id="academy" className="section">
+    <section id="teaching-format" className="section">
       <div className="container tc-campus__grid">
         <div className="tc-campus__intro">
           <SectionHeader
@@ -23,7 +23,9 @@ export function CampusSection({ highlights }) {
               <Laptop size={18} aria-hidden="true" />
               <div>
                 <strong>Online Courses (Mon, Wed, Fri)</strong>
-                <p>9:30 PM to 10:30 PM · BEQ (2 Months) &amp; Equity + Derivatives (2.5 Months).</p>
+                <p>
+                  9:30 PM to 10:30 PM · Essential (24 hrs / 2 Months) &amp; Pro (30 hrs / 2.5 Months).
+                </p>
               </div>
               <Badge variant="emerald">Active</Badge>
             </div>
@@ -32,7 +34,9 @@ export function CampusSection({ highlights }) {
               <Building2 size={18} aria-hidden="true" />
               <div>
                 <strong>Offline Batches (Weekday &amp; Weekend)</strong>
-                <p>Inaugural Offer: ₹5,000 off across all offline courses.</p>
+                <p>
+                  Mon, Wed, Fri (11 AM–1 PM) &amp; Sat, Sun (10 AM–1 PM) · ₹5,000 Inaugural Off.
+                </p>
               </div>
               <Badge variant="amber">Coming Soon</Badge>
             </div>

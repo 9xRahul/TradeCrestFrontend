@@ -238,6 +238,23 @@
   flex-shrink: 0;
 }
 
+.tc-batch-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.tc-batch-row__remark {
+  color: var(--color-emerald-600);
+  font-weight: 600;
+}
+
 /* Pricing & 5 Years Mentor Support */
 .tc-course-card__pricing {
   position: relative;

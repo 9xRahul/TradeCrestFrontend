@@ -138,7 +138,14 @@
   background-color: #ffffff;
 }
 
+.tc-contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .tc-contact__submit {
+  flex: 1 1 180px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -152,6 +159,29 @@
   font-size: 0.95rem;
   transition: background-color var(--transition-fast), transform var(--transition-spring),
     box-shadow var(--transition-spring);
+}
+
+.tc-contact__wa-btn {
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background-color: #ffffff;
+  color: var(--color-navy-900);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.tc-contact__wa-btn:hover {
+  border-color: var(--color-emerald-600);
+  color: var(--color-emerald-600);
+}
+
+.tc-contact__error {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-crimson-500);
 }
 
 .tc-contact__submit:hover:not(:disabled) {

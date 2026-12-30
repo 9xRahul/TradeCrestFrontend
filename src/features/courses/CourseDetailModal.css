@@ -204,6 +204,12 @@
   flex-shrink: 0;
 }
 
+.tc-modal__batch-hours {
+  margin-top: 0.3rem;
+  font-size: 0.8rem !important;
+  color: var(--color-text-muted) !important;
+}
+
 .tc-modal__batch-fee {
   margin-top: 0.35rem;
 }

@@ -10,7 +10,7 @@ export function NotFoundPage() {
       <div className="container" style={{ textAlign: 'center', maxWidth: '560px' }}>
         <h1 style={{ fontSize: '2.2rem', marginBottom: '0.75rem' }}>Page Not Found</h1>
         <p style={{ color: 'var(--color-text-secondary)', marginBottom: '1.5rem' }}>
-          The page you requested does not exist on TradeCrest Academy.
+          The page you requested does not exist on TradeTorque Academy.
         </p>
         <Link
           to="/"
